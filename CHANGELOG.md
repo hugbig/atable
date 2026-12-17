@@ -18,3 +18,5 @@ All notable changes to this project are documented in this file. The format foll
   refused quickly instead of freezing or crashing the app.
 - The rule that picks the meal to show: breakfast from midnight, lunch from 11:00, dinner from
   18:00, empty slots skipped, with the next change computed across daylight saving changes.
+- Local storage: the active menu in one file replaced atomically, and the settings (meal change
+  times, widget styles, shopping ticks). A damaged file is treated as no menu.

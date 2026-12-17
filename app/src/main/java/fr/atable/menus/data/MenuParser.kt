@@ -82,7 +82,7 @@ fun extractJson(text: String): String? {
 }
 
 /** True when objects and arrays are nested deeper than [MAX_DEPTH], ignoring brackets inside texts. */
-private fun isNestedTooDeep(json: String): Boolean {
+internal fun isNestedTooDeep(json: String): Boolean {
     var depth = 0
     var inString = false
     var escaped = false
@@ -243,3 +243,31 @@ private fun JsonPrimitive.wholeNumber(): Int? = if (isString) null else intOrNul
 
 @Serializable
 private data class ShoppingDto(val category: String, val items: List<String> = emptyList())
+
+/** Writes [menu] back in the `menu.json` format, so that [parseMenu] reads it identical. */
+fun encodeMenu(menu: Menu): String {
+    fun meal(day: DayMenu, slot: Slot) = day.meals[slot]?.let { MealDto(it.title, it.family, it.recipeId) }
+    fun groups(groups: List<ItemGroup>) = groups.map { GroupDto(it.title, it.items) }
+    val dto = MenuDto(
+        schemaVersion = SUPPORTED_VERSION,
+        title = menu.title,
+        periodStart = menu.periodStart.toString(),
+        periodEnd = menu.periodEnd.toString(),
+        days = menu.days.map { DayDto(it.date.toString(), meal(it, Slot.BREAKFAST), meal(it, Slot.LUNCH), meal(it, Slot.DINNER)) },
+        recipes = menu.recipes.map { recipe ->
+            RecipeDto(
+                id = recipe.id,
+                title = recipe.title,
+                servings = recipe.servings?.let(::JsonPrimitive),
+                prepMinutes = recipe.prepMinutes?.let(::JsonPrimitive),
+                ingredients = groups(recipe.ingredients),
+                steps = groups(recipe.steps),
+                notes = groups(recipe.notes),
+            )
+        },
+        shoppingList = menu.shoppingList.map { ShoppingDto(it.category, it.items) },
+    )
+    return encoder.encodeToString(MenuDto.serializer(), dto)
+}
+
+private val encoder = Json { encodeDefaults = true }
