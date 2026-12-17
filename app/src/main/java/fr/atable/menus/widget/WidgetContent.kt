@@ -11,6 +11,7 @@ import fr.atable.menus.domain.mealDetails
 import fr.atable.menus.domain.relativeLabel
 import fr.atable.menus.ui.LaunchTarget
 import fr.atable.menus.ui.illustrationFor
+import java.io.File
 import java.time.LocalDate
 
 /** The sentences a widget needs, in the user's language. */
@@ -35,6 +36,8 @@ data class WidgetContent(
     val dateLine: String?,
     val details: String?,
     @DrawableRes val imageRes: Int?,
+    /** The user's own photo of the dish, shown instead of [imageRes] when it can be read. */
+    val photo: File?,
     val target: LaunchTarget,
 )
 
@@ -45,6 +48,7 @@ fun widgetContent(
     format: WidgetFormat,
     style: WidgetStyle,
     texts: WidgetTexts,
+    photoFor: (title: String) -> File? = { null },
 ): WidgetContent = when (display) {
     Display.NoMenu -> prompt(texts.noMenu, format, texts)
     Display.Finished -> prompt(texts.finished, format, texts)
@@ -57,6 +61,7 @@ fun widgetContent(
             ?.takeIf { format == WidgetFormat.LARGE }
             ?.let(texts::details),
         imageRes = if (style.showImage) illustrationFor(display.meal.family, display.slot) else null,
+        photo = if (style.showImage) photoFor(display.meal.title) else null,
         target = LaunchTarget.MealDetail(display.date, display.slot),
     )
 }
@@ -67,5 +72,6 @@ private fun prompt(label: String, format: WidgetFormat, texts: WidgetTexts) = Wi
     dateLine = null,
     details = null,
     imageRes = null,
+    photo = null,
     target = LaunchTarget.Menus,
 )

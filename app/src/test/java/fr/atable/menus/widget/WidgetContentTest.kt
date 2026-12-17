@@ -19,6 +19,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.Locale
@@ -124,5 +125,30 @@ class WidgetContentTest {
         for (format in WidgetFormat.entries) {
             assertEquals(title, widgetContent(display, menu, date, format, WidgetStyle.default(format), FakeTexts).title)
         }
+    }
+
+    @Test
+    fun `a personal photo of the dish takes the place of the illustration`() {
+        val photo = File("fondue.jpg")
+        val now = LocalDateTime.of(2026, 12, 19, 19, 31)
+        val display = currentMeal(menu, now, SwitchTimes())
+        val asked = mutableListOf<String>()
+        val content = widgetContent(display, menu, now.toLocalDate(), WidgetFormat.LARGE, WidgetStyle.default(WidgetFormat.LARGE), FakeTexts) {
+            asked += it
+            photo
+        }
+        assertEquals(photo, content.photo)
+        assertEquals(listOf("Fondue savoyarde"), asked)
+        // The illustration stays as a fallback, should the photo not be readable.
+        assertNotNull(content.imageRes)
+    }
+
+    @Test
+    fun `no photo is shown when the image is switched off, or when the dish has none`() {
+        val now = LocalDateTime.of(2026, 12, 19, 19, 31)
+        val display = currentMeal(menu, now, SwitchTimes())
+        val hidden = WidgetStyle.default(WidgetFormat.LARGE).copy(showImage = false)
+        assertNull(widgetContent(display, menu, now.toLocalDate(), WidgetFormat.LARGE, hidden, FakeTexts) { File("x.jpg") }.photo)
+        assertNull(content(19, 19, 31, WidgetFormat.LARGE).photo)
     }
 }

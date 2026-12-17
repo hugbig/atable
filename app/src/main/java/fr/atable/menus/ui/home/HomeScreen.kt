@@ -1,6 +1,5 @@
 package fr.atable.menus.ui.home
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,9 +20,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -31,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import fr.atable.menus.R
 import fr.atable.menus.domain.Display
+import fr.atable.menus.ui.MealImage
 import fr.atable.menus.ui.RecipeMark
 import fr.atable.menus.domain.Menu
 import fr.atable.menus.domain.Slot
@@ -40,7 +38,6 @@ import fr.atable.menus.domain.mealDetails
 import fr.atable.menus.domain.relativeLabel
 import fr.atable.menus.ui.dateText
 import fr.atable.menus.ui.detailsText
-import fr.atable.menus.ui.illustrationFor
 import fr.atable.menus.ui.labelText
 import fr.atable.menus.ui.locale
 import fr.atable.menus.ui.periodText
@@ -95,12 +92,7 @@ fun HomeScreen(
                     ),
                     modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                 ) {
-                    Image(
-                        painterResource(illustrationFor(display.meal.family, display.slot)),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().height(140.dp),
-                    )
+                    MealImage(display.meal.title, display.meal.family, display.slot, Modifier.fillMaxWidth().height(140.dp))
                     Column(Modifier.padding(16.dp)) {
                         Text(
                             context.labelText(relativeLabel(today, display.date, display.slot)),

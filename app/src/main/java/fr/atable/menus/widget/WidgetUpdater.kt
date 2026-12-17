@@ -42,7 +42,7 @@ object WidgetUpdater {
         for ((format, ids) in placed) {
             if (ids.isEmpty()) continue
             val style = app.settings.style(format).first()
-            val content = widgetContent(display, menu, now.toLocalDate(), format, style, texts)
+            val content = widgetContent(display, menu, now.toLocalDate(), format, style, texts, app.photos::photoFor)
             manager.updateAppWidget(ids, renderWidget(app, format, content, style))
         }
     }

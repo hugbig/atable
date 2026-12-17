@@ -44,3 +44,6 @@ All notable changes to this project are documented in this file. The format foll
   accent, background and text colours (a palette or a typed code), the opacity of the background
   and whether the image is shown, with a live preview and a warning when the text would be hard
   to read. Changes apply to the placed widgets at once.
+- Personal photos: from the Menus tab, give a dish a photo of your own, picked with the system
+  photo picker (no permission). It replaces the illustration in the app and on the widgets and is
+  kept for later menus that have the same dish.

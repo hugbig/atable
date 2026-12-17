@@ -118,4 +118,20 @@
     <string name="settings_show_image">Show the image</string>
     <string name="settings_low_contrast">The text may be hard to read on this background.</string>
     <string name="preview_sample_title">Cheese fondue</string>
+
+    <!-- Personal photos -->
+    <string name="photos_title">Personal photos</string>
+    <string name="photos_hint">Give a dish a photo of your own: it replaces the illustration in the app and on the widgets, and is kept for the next menus with the same dish. Photos stay on this phone.</string>
+    <string name="action_manage_photos">Choose photos</string>
+    <string name="action_add_photo">Add a photo</string>
+    <string name="action_change_photo">Change the photo</string>
+    <string name="action_remove_photo">Remove</string>
+    <string name="action_remove_all_photos">Remove all photos</string>
+    <string name="photos_remove_all_title">Remove all photos?</string>
+    <string name="photos_remove_all_body">Every dish goes back to its illustration. The pictures in your gallery are not touched.</string>
+    <string name="photo_failed">This picture could not be used.</string>
+    <plurals name="photos_count">
+        <item quantity="one">%d personal photo</item>
+        <item quantity="other">%d personal photos</item>
+    </plurals>
 </resources>

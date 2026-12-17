@@ -3,6 +3,7 @@ package fr.atable.menus.widget
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.view.View
 import android.widget.RemoteViews
 import fr.atable.menus.R
@@ -67,11 +68,13 @@ fun renderWidget(context: Context, format: WidgetFormat, content: WidgetContent,
         setOptionalText(R.id.widget_date, content.dateLine, secondary)
         if (format == WidgetFormat.LARGE) setOptionalText(R.id.widget_details, content.details, secondary)
 
-        if (content.imageRes == null) {
+        // A photo that cannot be read any more falls back on the illustration.
+        val photo = content.photo?.let { BitmapFactory.decodeFile(it.path) }
+        if (photo == null && content.imageRes == null) {
             setViewVisibility(R.id.widget_image, View.GONE)
         } else {
             setViewVisibility(R.id.widget_image, View.VISIBLE)
-            setImageViewResource(R.id.widget_image, content.imageRes)
+            if (photo != null) setImageViewBitmap(R.id.widget_image, photo) else setImageViewResource(R.id.widget_image, content.imageRes ?: 0)
             setInt(R.id.widget_image, "setImageAlpha", if (format == WidgetFormat.SMALL) SMALL_IMAGE_ALPHA else OPAQUE)
         }
         setOnClickPendingIntent(R.id.widget_root, openApp(context, format, content.target))

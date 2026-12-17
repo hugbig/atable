@@ -37,8 +37,8 @@ enum class Tab(val label: Int, val icon: Int) {
 }
 
 /**
- * The tabs, with at most one screen on top of them: an import in progress, a meal or the shopping
- * list.
+ * The tabs, with at most one screen on top of them: an import in progress, a meal, the shopping
+ * list or the personal photos.
  */
 @Composable
 fun AppNav(
@@ -56,18 +56,22 @@ fun AppNav(
     onPickFile: () -> Unit,
     onDeleteMenu: () -> Unit,
     settingsScreen: @Composable (Modifier) -> Unit,
+    photoCount: Int,
+    photosScreen: @Composable (modifier: Modifier, onBack: () -> Unit) -> Unit,
 ) {
     val menu = stored?.menu
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
     // The meal on screen, as text so that it survives a rotation; see LaunchTarget.encode.
     var openMeal by rememberSaveable { mutableStateOf<String?>(null) }
     var shoppingOpen by rememberSaveable { mutableStateOf(false) }
+    var photosOpen by rememberSaveable { mutableStateOf(false) }
     val openMealTarget: (LocalDate, Slot) -> Unit = { date, slot -> openMeal = LaunchTarget.MealDetail(date, slot).encode() }
 
     // Waits for the stored menu: a meal can only be found once it is read.
     LaunchedEffect(pendingTarget, loaded) {
         if (pendingTarget != null && loaded) {
             shoppingOpen = false
+            photosOpen = false
             openMeal = null
             when (val target = resolveTarget(pendingTarget, menu)) {
                 LaunchTarget.Menus -> tab = Tab.MENUS
@@ -87,11 +91,12 @@ fun AppNav(
     val shownMeal = (decodeTarget(openMeal)?.let { resolveTarget(it, menu) } as? LaunchTarget.MealDetail)
     val shoppingList = menu?.shoppingList.orEmpty()
     val showShopping = shoppingOpen && shoppingList.isNotEmpty()
-    val overTabs = importing || shownMeal != null || showShopping
+    val overTabs = importing || shownMeal != null || showShopping || photosOpen
 
     BackHandler(enabled = importing) { onCancelImport() }
     BackHandler(enabled = !importing && shownMeal != null) { openMeal = null }
     BackHandler(enabled = !importing && shownMeal == null && showShopping) { shoppingOpen = false }
+    BackHandler(enabled = !importing && shownMeal == null && !showShopping && photosOpen) { photosOpen = false }
     BackHandler(enabled = !overTabs && tab != Tab.HOME) { tab = Tab.HOME }
     Scaffold(
         bottomBar = {
@@ -122,6 +127,7 @@ fun AppNav(
                 }
             }
             showShopping -> ShoppingScreen(shoppingList, checkedShopping, onToggleShopping, onBack = { shoppingOpen = false }, modifier)
+            photosOpen -> photosScreen(modifier) { photosOpen = false }
             tab == Tab.HOME -> HomeScreen(menu, times, onOpenMenus = { tab = Tab.MENUS }, onOpenMeal = openMealTarget, modifier)
             tab == Tab.WEEK -> WeekScreen(menu, onOpenMeal = openMealTarget, onOpenMenus = { tab = Tab.MENUS }, modifier)
             tab == Tab.SETTINGS -> settingsScreen(modifier)
@@ -131,6 +137,8 @@ fun AppNav(
                 onPickFile,
                 onDeleteMenu,
                 onOpenShopping = if (shoppingList.isNotEmpty()) ({ shoppingOpen = true }) else null,
+                photoCount = photoCount,
+                onOpenPhotos = { photosOpen = true },
                 modifier,
             )
         }

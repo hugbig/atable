@@ -120,4 +120,21 @@
     <string name="settings_show_image">Afficher l\'image</string>
     <string name="settings_low_contrast">Le texte risque d\'être peu lisible sur ce fond.</string>
     <string name="preview_sample_title">Fondue savoyarde</string>
+
+    <!-- Personal photos -->
+    <string name="photos_title">Photos personnelles</string>
+    <string name="photos_hint">Donne à un plat ta propre photo : elle remplace l\'illustration dans l\'app et sur les widgets, et reste pour les prochains menus qui ont le même plat. Les photos restent sur ce téléphone.</string>
+    <string name="action_manage_photos">Choisir des photos</string>
+    <string name="action_add_photo">Ajouter une photo</string>
+    <string name="action_change_photo">Changer la photo</string>
+    <string name="action_remove_photo">Retirer</string>
+    <string name="action_remove_all_photos">Retirer toutes les photos</string>
+    <string name="photos_remove_all_title">Retirer toutes les photos ?</string>
+    <string name="photos_remove_all_body">Chaque plat retrouve son illustration. Les images de ta galerie ne sont pas touchées.</string>
+    <string name="photo_failed">Cette image n\'a pas pu être utilisée.</string>
+    <plurals name="photos_count">
+        <item quantity="one">%d photo personnelle</item>
+        <item quantity="many">%d photos personnelles</item>
+        <item quantity="other">%d photos personnelles</item>
+    </plurals>
 </resources>

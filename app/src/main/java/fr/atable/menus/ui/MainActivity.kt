@@ -5,15 +5,19 @@ import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -21,17 +25,23 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import fr.atable.menus.ATableApp
 import androidx.compose.ui.Modifier
+import fr.atable.menus.R
+import fr.atable.menus.data.squareJpeg
 import fr.atable.menus.domain.Menu
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.domain.WidgetFormat
 import fr.atable.menus.domain.WidgetStyle
 import fr.atable.menus.ui.importing.ImportViewModel
+import fr.atable.menus.ui.photos.PhotosScreen
 import fr.atable.menus.ui.settings.SettingsScreen
 import fr.atable.menus.ui.settings.SettingsViewModel
 import fr.atable.menus.ui.settings.previewContent
 import fr.atable.menus.ui.theme.ATableTheme
 import fr.atable.menus.widget.WidgetUpdater
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
 
 /** File types offered by the file picker. Claude's menu.json may be announced under any of them. */
 private val PICKABLE_TYPES = arrayOf("application/json", "text/*", "application/octet-stream")
@@ -65,6 +75,15 @@ class MainActivity : ComponentActivity() {
                 val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                     if (uri != null) importFrom(uri)
                 }
+                // The dish waiting for the picture being picked; kept across the trip to the picker.
+                var pickingFor by rememberSaveable { mutableStateOf<String?>(null) }
+                val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+                    val title = pickingFor
+                    pickingFor = null
+                    if (uri != null && title != null) savePhoto(title, uri)
+                }
+                val photoChanges by app.photos.changes.collectAsStateWithLifecycle()
+                val photoCount = remember(photoChanges) { app.photos.count() }
                 AppNav(
                     loaded = loaded,
                     stored = stored,
@@ -80,6 +99,22 @@ class MainActivity : ComponentActivity() {
                     onPickFile = { picker.launch(PICKABLE_TYPES) },
                     onDeleteMenu = { app.scope.launch { app.repository.delete() } },
                     settingsScreen = { modifier -> Settings(stored?.menu, times, modifier) },
+                    photoCount = photoCount,
+                    photosScreen = { modifier, onBack ->
+                        PhotosScreen(
+                            menu = stored?.menu,
+                            photoCount = photoCount,
+                            hasPhoto = { title -> photoChanges >= 0 && app.photos.photoFor(title) != null },
+                            onPick = { title ->
+                                pickingFor = title
+                                photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                            },
+                            onRemove = { title -> changePhotos { app.photos.remove(title) } },
+                            onRemoveAll = { changePhotos { app.photos.removeAll() } },
+                            onBack = onBack,
+                            modifier = modifier,
+                        )
+                    },
                 )
             }
         }
@@ -102,6 +137,31 @@ class MainActivity : ComponentActivity() {
             onStyle = settingsViewModel::setStyle,
             modifier = modifier,
         )
+    }
+
+    /** Changes the photos off the main thread, then has the widgets redrawn. */
+    private fun changePhotos(change: () -> Unit) {
+        app.scope.launch {
+            change()
+            WidgetUpdater.updateAll(app)
+        }
+    }
+
+    private fun savePhoto(title: String, uri: Uri) {
+        app.scope.launch {
+            val jpeg = if (uri.scheme == ContentResolver.SCHEME_CONTENT) squareJpeg(contentResolver, uri) else null
+            val saved = jpeg != null && try {
+                app.photos.save(title, jpeg)
+                true
+            } catch (_: IOException) {
+                false
+            }
+            if (saved) {
+                WidgetUpdater.updateAll(app)
+            } else {
+                withContext(Dispatchers.Main) { Toast.makeText(app, R.string.photo_failed, Toast.LENGTH_LONG).show() }
+            }
+        }
     }
 
     override fun onStart() {

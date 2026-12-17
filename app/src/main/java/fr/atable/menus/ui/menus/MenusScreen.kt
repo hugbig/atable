@@ -22,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -43,6 +44,8 @@ fun MenusScreen(
     onDelete: () -> Unit,
     /** Null when the active menu has no shopping list. */
     onOpenShopping: (() -> Unit)?,
+    photoCount: Int,
+    onOpenPhotos: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -67,6 +70,13 @@ fun MenusScreen(
                     }
                 }
                 TextButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.action_delete_menu)) }
+            }
+        }
+        // Photos outlive the menus: reachable with a menu to add some, or without one to remove them.
+        if (stored != null || photoCount > 0) {
+            Section(stringResource(R.string.photos_title)) {
+                Text(pluralStringResource(R.plurals.photos_count, photoCount, photoCount), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedButton(onClick = onOpenPhotos, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_manage_photos)) }
             }
         }
         Section(stringResource(R.string.menus_import_title)) {

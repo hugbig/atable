@@ -1,6 +1,5 @@
 package fr.atable.menus.ui.settings
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,14 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.Context
+import fr.atable.menus.ATableApp
 import fr.atable.menus.R
 import fr.atable.menus.domain.Display
 import fr.atable.menus.domain.Meal
@@ -37,6 +35,7 @@ import fr.atable.menus.domain.Slot
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.domain.WidgetFormat
 import fr.atable.menus.domain.currentMeal
+import fr.atable.menus.ui.PhotoOrIllustration
 import fr.atable.menus.widget.ResourceWidgetTexts
 import fr.atable.menus.widget.widgetContent
 import java.time.LocalDateTime
@@ -71,13 +70,7 @@ fun WidgetPreview(format: WidgetFormat, content: WidgetContent, style: WidgetSty
         }
         Box(frame.clip(RoundedCornerShape(22.dp)).background(background)) {
             if (format == WidgetFormat.SMALL && content.imageRes != null) {
-                Image(
-                    painterResource(content.imageRes),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    alpha = SMALL_IMAGE_ALPHA,
-                    modifier = Modifier.fillMaxSize(),
-                )
+                PhotoOrIllustration(content.photo, content.imageRes, Modifier.fillMaxSize(), SMALL_IMAGE_ALPHA)
             }
             Row(Modifier.fillMaxSize().padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.weight(1f).fillMaxHeight()) {
@@ -97,12 +90,7 @@ fun WidgetPreview(format: WidgetFormat, content: WidgetContent, style: WidgetSty
                     content.details?.let { Text(it, color = text.copy(alpha = SECONDARY_ALPHA), fontSize = 12.sp, maxLines = 1) }
                 }
                 if (format == WidgetFormat.LARGE && content.imageRes != null) {
-                    Image(
-                        painterResource(content.imageRes),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.width(104.dp).fillMaxHeight().clip(RoundedCornerShape(14.dp)),
-                    )
+                    PhotoOrIllustration(content.photo, content.imageRes, Modifier.width(104.dp).fillMaxHeight().clip(RoundedCornerShape(14.dp)))
                 }
             }
         }
@@ -123,5 +111,6 @@ fun previewContent(
 ): WidgetContent {
     val display = currentMeal(menu, now, times).takeIf { it is Display.Showing }
         ?: Display.Showing(now.toLocalDate(), Slot.DINNER, Meal(context.getString(R.string.preview_sample_title), null, null))
-    return widgetContent(display, menu, now.toLocalDate(), format, style, ResourceWidgetTexts(context))
+    val photos = (context.applicationContext as ATableApp).photos
+    return widgetContent(display, menu, now.toLocalDate(), format, style, ResourceWidgetTexts(context), photos::photoFor)
 }
