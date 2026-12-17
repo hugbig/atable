@@ -30,6 +30,12 @@ class LaunchTargetTest {
     }
 
     @Test
+    fun `a meal without a recipe has no screen of its own and opens Home`() {
+        // Monday's dinner is in the example week but has no recipe.
+        assertEquals(LaunchTarget.Home, resolveTarget(LaunchTarget.MealDetail(LocalDate.of(2026, 12, 21), Slot.DINNER), menu))
+    }
+
+    @Test
     fun `Home and Menus do not depend on the menu`() {
         assertEquals(LaunchTarget.Home, resolveTarget(LaunchTarget.Home, null))
         assertEquals(LaunchTarget.Menus, resolveTarget(LaunchTarget.Menus, null))

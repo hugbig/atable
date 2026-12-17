@@ -43,4 +43,10 @@ class TextsTest {
         assertEquals("1 h 30", durationText(MealDuration(1, 30)))
         assertEquals("2 h 05", durationText(MealDuration(2, 5)))
     }
+
+    @Test
+    fun `a day of the week picker is short in both languages`() {
+        assertEquals("Sam. 19", shortDayText(saturday, Locale.FRENCH))
+        assertEquals("Sat 19", shortDayText(saturday, Locale.ENGLISH))
+    }
 }

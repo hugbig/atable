@@ -15,11 +15,15 @@ sealed interface LaunchTarget {
 }
 
 /**
- * A widget may be tapped long after it was drawn: the menu can have been replaced or deleted
- * since. A meal that no longer exists leads to Home instead.
+ * A meal has a screen of its own only for its recipe. A widget may also be tapped long after it
+ * was drawn, when the menu has been replaced or deleted. A meal that is gone or has no recipe
+ * leads to Home instead.
  */
 fun resolveTarget(target: LaunchTarget, menu: Menu?): LaunchTarget = when (target) {
-    is LaunchTarget.MealDetail -> if (menu?.day(target.date)?.meals?.get(target.slot) != null) target else LaunchTarget.Home
+    is LaunchTarget.MealDetail -> {
+        val meal = menu?.day(target.date)?.meals?.get(target.slot)
+        if (menu?.recipe(meal?.recipeId) != null) target else LaunchTarget.Home
+    }
     else -> target
 }
 

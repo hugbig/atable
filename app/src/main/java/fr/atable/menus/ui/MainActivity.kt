@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
                 val stored by app.repository.menu.collectAsStateWithLifecycle()
                 val times by app.settings.switchTimes.collectAsStateWithLifecycle(SwitchTimes())
                 val importState by importViewModel.state.collectAsStateWithLifecycle()
+                val checked by app.settings.checkedShopping.collectAsStateWithLifecycle(emptySet())
                 val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                     if (uri != null) importFrom(uri)
                 }
@@ -59,6 +60,8 @@ class MainActivity : ComponentActivity() {
                     importState = importState,
                     pendingTarget = pendingTarget,
                     onTargetOpened = { pendingTarget = null },
+                    checkedShopping = checked,
+                    onToggleShopping = { key, on -> app.scope.launch { app.settings.setChecked(key, on) } },
                     onConfirmImport = importViewModel::confirm,
                     onCancelImport = importViewModel::cancel,
                     onPaste = ::paste,

@@ -41,6 +41,8 @@ fun MenusScreen(
     onPaste: () -> Unit,
     onPickFile: () -> Unit,
     onDelete: () -> Unit,
+    /** Null when the active menu has no shopping list. */
+    onOpenShopping: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -59,6 +61,11 @@ fun MenusScreen(
                     .withLocale(context.locale)
                     .format(stored.importedAt.atZone(ZoneId.systemDefault()))
                 Text(stringResource(R.string.menus_imported_on, importedOn), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (onOpenShopping != null) {
+                    OutlinedButton(onClick = onOpenShopping, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.shopping_title))
+                    }
+                }
                 TextButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.action_delete_menu)) }
             }
         }

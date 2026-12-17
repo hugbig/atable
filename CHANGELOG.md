@@ -35,3 +35,8 @@ All notable changes to this project are documented in this file. The format foll
 - The widgets change meal on time: an inexact alarm (no special permission) redraws them a few
   seconds after each change, and they are also redrawn after a restart, an app update, and a
   change of clock, time zone or language.
+- Week tab: every day of the menu, three meals a day. A meal that has a recipe is
+  marked "Recipe", on Home too, and opens it (ingredients to tick, steps, notes; the screen stays
+  on while cooking). A tap on a widget opens the recipe of the meal shown, or Home when it has
+  none.
+- Shopping list, from the Menus tab, with ticks that are kept until the next menu.

@@ -18,18 +18,27 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import fr.atable.menus.R
 import fr.atable.menus.data.StoredMenu
+import fr.atable.menus.domain.Slot
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.ui.home.HomeScreen
 import fr.atable.menus.ui.importing.ImportScreen
 import fr.atable.menus.ui.importing.ImportState
 import fr.atable.menus.ui.menus.MenusScreen
+import fr.atable.menus.ui.recipe.MealDetailScreen
+import fr.atable.menus.ui.shopping.ShoppingScreen
+import fr.atable.menus.ui.week.WeekScreen
+import java.time.LocalDate
 
 enum class Tab(val label: Int, val icon: Int) {
     HOME(R.string.tab_home, R.drawable.ic_tab_home),
+    WEEK(R.string.tab_week, R.drawable.ic_tab_week),
     MENUS(R.string.tab_menus, R.drawable.ic_tab_menus),
 }
 
-/** The tabs, or the import screen on top of them while an import is in progress. */
+/**
+ * The tabs, with at most one screen on top of them: an import in progress, a meal or the shopping
+ * list.
+ */
 @Composable
 fun AppNav(
     loaded: Boolean,
@@ -38,30 +47,53 @@ fun AppNav(
     importState: ImportState,
     pendingTarget: LaunchTarget?,
     onTargetOpened: () -> Unit,
+    checkedShopping: Set<String>,
+    onToggleShopping: (key: String, checked: Boolean) -> Unit,
     onConfirmImport: (ImportState.Review) -> Unit,
     onCancelImport: () -> Unit,
     onPaste: () -> Unit,
     onPickFile: () -> Unit,
     onDeleteMenu: () -> Unit,
 ) {
+    val menu = stored?.menu
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
-    val importing = importState != ImportState.Idle
+    // The meal on screen, as text so that it survives a rotation; see LaunchTarget.encode.
+    var openMeal by rememberSaveable { mutableStateOf<String?>(null) }
+    var shoppingOpen by rememberSaveable { mutableStateOf(false) }
+    val openMealTarget: (LocalDate, Slot) -> Unit = { date, slot -> openMeal = LaunchTarget.MealDetail(date, slot).encode() }
+
     // Waits for the stored menu: a meal can only be found once it is read.
     LaunchedEffect(pendingTarget, loaded) {
         if (pendingTarget != null && loaded) {
-            tab = when (resolveTarget(pendingTarget, stored?.menu)) {
-                LaunchTarget.Menus -> Tab.MENUS
-                // The meal screen comes with the recipes; until then a meal opens Home.
-                LaunchTarget.Home, is LaunchTarget.MealDetail -> Tab.HOME
+            shoppingOpen = false
+            openMeal = null
+            when (val target = resolveTarget(pendingTarget, menu)) {
+                LaunchTarget.Menus -> tab = Tab.MENUS
+                LaunchTarget.Home -> tab = Tab.HOME
+                is LaunchTarget.MealDetail -> {
+                    tab = Tab.HOME
+                    openMeal = target.encode()
+                }
             }
             onTargetOpened()
         }
     }
+
+    val importing = importState != ImportState.Idle
+    // A meal that the menu no longer has, after a new import or a deletion, is simply not shown.
+    // Neither is a meal without a recipe: there would be nothing more to read than on the tabs.
+    val shownMeal = (decodeTarget(openMeal)?.let { resolveTarget(it, menu) } as? LaunchTarget.MealDetail)
+    val shoppingList = menu?.shoppingList.orEmpty()
+    val showShopping = shoppingOpen && shoppingList.isNotEmpty()
+    val overTabs = importing || shownMeal != null || showShopping
+
     BackHandler(enabled = importing) { onCancelImport() }
-    BackHandler(enabled = !importing && tab != Tab.HOME) { tab = Tab.HOME }
+    BackHandler(enabled = !importing && shownMeal != null) { openMeal = null }
+    BackHandler(enabled = !importing && shownMeal == null && showShopping) { shoppingOpen = false }
+    BackHandler(enabled = !overTabs && tab != Tab.HOME) { tab = Tab.HOME }
     Scaffold(
         bottomBar = {
-            if (!importing) {
+            if (!overTabs) {
                 NavigationBar {
                     Tab.entries.forEach { entry ->
                         NavigationBarItem(
@@ -80,8 +112,24 @@ fun AppNav(
             importing -> ImportScreen(importState, onConfirmImport, onCancelImport, modifier)
             // Nothing rather than a false "no menu" while the stored menu is still being read.
             !loaded -> Unit
-            tab == Tab.HOME -> HomeScreen(stored?.menu, times, onOpenMenus = { tab = Tab.MENUS }, modifier)
-            else -> MenusScreen(stored, onPaste, onPickFile, onDeleteMenu, modifier)
+            shownMeal != null && menu != null -> {
+                val meal = menu.day(shownMeal.date)?.meals?.get(shownMeal.slot)
+                val recipe = menu.recipe(meal?.recipeId)
+                if (meal != null && recipe != null) {
+                    MealDetailScreen(meal, recipe, shownMeal.date, shownMeal.slot, onBack = { openMeal = null }, modifier)
+                }
+            }
+            showShopping -> ShoppingScreen(shoppingList, checkedShopping, onToggleShopping, onBack = { shoppingOpen = false }, modifier)
+            tab == Tab.HOME -> HomeScreen(menu, times, onOpenMenus = { tab = Tab.MENUS }, onOpenMeal = openMealTarget, modifier)
+            tab == Tab.WEEK -> WeekScreen(menu, onOpenMeal = openMealTarget, onOpenMenus = { tab = Tab.MENUS }, modifier)
+            else -> MenusScreen(
+                stored,
+                onPaste,
+                onPickFile,
+                onDeleteMenu,
+                onOpenShopping = if (shoppingList.isNotEmpty()) ({ shoppingOpen = true }) else null,
+                modifier,
+            )
         }
     }
 }

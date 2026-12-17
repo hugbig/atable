@@ -84,4 +84,16 @@
     <string name="widget_finished">Menu finished</string>
     <string name="widget_import_large">Import this week\'s menu</string>
     <string name="widget_import_small">Import a menu</string>
+
+    <!-- Week, meal and shopping list -->
+    <string name="tab_week">Week</string>
+    <string name="week_no_menu">No menu yet. Import one from the Menus tab.</string>
+    <string name="has_recipe">Recipe</string>
+    <string name="action_back">Back</string>
+    <string name="recipe_ingredients">Ingredients</string>
+    <string name="recipe_steps">Steps</string>
+    <string name="recipe_notes">Good to know</string>
+    <string name="recipe_step">Step %1$d</string>
+    <string name="recipe_step_titled">%1$d. %2$s</string>
+    <string name="shopping_title">Shopping list</string>
 </resources>

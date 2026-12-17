@@ -24,7 +24,13 @@ class ATableApp : Application() {
     val settings: SettingsStore by lazy { SettingsStore(settingsDataStore) }
 
     val repository: MenuRepository by lazy {
-        MenuRepository(MenuStore(filesDir), onChanged = { WidgetUpdater.updateAll(this) })
+        MenuRepository(MenuStore(filesDir), onChanged = ::onMenuChanged)
+    }
+
+    private fun onMenuChanged() {
+        // The ticks belonged to the shopping list of the previous menu.
+        scope.launch { settings.clearChecked() }
+        WidgetUpdater.updateAll(this)
     }
 
     override fun onCreate() {

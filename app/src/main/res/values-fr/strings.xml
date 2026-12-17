@@ -86,4 +86,16 @@
     <string name="widget_finished">Menus terminés</string>
     <string name="widget_import_large">Importe les menus de la semaine</string>
     <string name="widget_import_small">Importe un menu</string>
+
+    <!-- Week, meal and shopping list -->
+    <string name="tab_week">Semaine</string>
+    <string name="week_no_menu">Pas encore de menu. Importes-en un depuis l\'onglet Menus.</string>
+    <string name="has_recipe">Recette</string>
+    <string name="action_back">Retour</string>
+    <string name="recipe_ingredients">Ingrédients</string>
+    <string name="recipe_steps">Étapes</string>
+    <string name="recipe_notes">À savoir</string>
+    <string name="recipe_step">Étape %1$d</string>
+    <string name="recipe_step_titled">%1$d. %2$s</string>
+    <string name="shopping_title">Liste de courses</string>
 </resources>

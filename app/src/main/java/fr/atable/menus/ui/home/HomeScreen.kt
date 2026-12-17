@@ -1,6 +1,7 @@
 package fr.atable.menus.ui.home
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,8 +20,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -30,11 +29,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
 import fr.atable.menus.R
 import fr.atable.menus.domain.Display
+import fr.atable.menus.ui.RecipeMark
 import fr.atable.menus.domain.Menu
 import fr.atable.menus.domain.Slot
 import fr.atable.menus.domain.SwitchTimes
@@ -47,29 +44,18 @@ import fr.atable.menus.ui.illustrationFor
 import fr.atable.menus.ui.labelText
 import fr.atable.menus.ui.locale
 import fr.atable.menus.ui.periodText
+import fr.atable.menus.ui.rememberNow
 import fr.atable.menus.ui.slotText
-import kotlinx.coroutines.delay
-import java.time.LocalDateTime
-
-private const val CLOCK_REFRESH_MILLIS = 15_000L
-
-/** The phone's local time, refreshed while the screen is visible. */
-@Composable
-private fun rememberNow(): LocalDateTime {
-    val owner = LocalLifecycleOwner.current
-    val now by produceState(LocalDateTime.now(), owner) {
-        owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while (true) {
-                value = LocalDateTime.now()
-                delay(CLOCK_REFRESH_MILLIS)
-            }
-        }
-    }
-    return now
-}
+import java.time.LocalDate
 
 @Composable
-fun HomeScreen(menu: Menu?, times: SwitchTimes, onOpenMenus: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(
+    menu: Menu?,
+    times: SwitchTimes,
+    onOpenMenus: () -> Unit,
+    onOpenMeal: (LocalDate, Slot) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val now = rememberNow()
     val context = LocalContext.current
     val today = now.toLocalDate()
@@ -95,9 +81,18 @@ fun HomeScreen(menu: Menu?, times: SwitchTimes, onOpenMenus: () -> Unit, modifie
             Display.NoMenu -> Message(R.string.home_no_menu_title, R.string.home_no_menu_body, onOpenMenus)
             Display.Finished -> Message(R.string.home_finished_title, R.string.home_finished_body, onOpenMenus)
             is Display.Showing -> {
-                val details = mealDetails(menu?.recipe(display.meal.recipeId))
+                val recipe = menu?.recipe(display.meal.recipeId)
+                val details = mealDetails(recipe)
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                    onClick = { onOpenMeal(display.date, display.slot) },
+                    // Only a recipe is worth a screen of its own.
+                    enabled = recipe != null,
+                    // Same look whether or not it can be opened.
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        disabledContentColor = MaterialTheme.colorScheme.onSurface,
+                    ),
                     modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                 ) {
                     Image(
@@ -118,6 +113,7 @@ fun HomeScreen(menu: Menu?, times: SwitchTimes, onOpenMenus: () -> Unit, modifie
                             details?.let { context.detailsText(it) },
                         ).joinToString(" · ")
                         if (secondary.isNotEmpty()) Text(secondary, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (recipe != null) RecipeMark(Modifier.padding(top = 4.dp))
                     }
                 }
             }
@@ -132,13 +128,23 @@ fun HomeScreen(menu: Menu?, times: SwitchTimes, onOpenMenus: () -> Unit, modifie
                 )
                 Slot.entries.forEachIndexed { index, slot ->
                     if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    Row(Modifier.fillMaxWidth().padding(vertical = 12.dp).semantics(mergeDescendants = true) {}) {
+                    val meal = todayMenu?.meals?.get(slot)
+                    val hasRecipe = menu.recipe(meal?.recipeId) != null
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable(enabled = hasRecipe) { onOpenMeal(today, slot) }
+                            .padding(vertical = 12.dp)
+                            .semantics(mergeDescendants = true) {},
+                    ) {
                         Text(context.slotText(slot), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(72.dp))
-                        val meal = todayMenu?.meals?.get(slot)
-                        Text(
-                            meal?.title ?: stringResource(R.string.nothing_planned),
-                            color = if (meal == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                        )
+                        Column {
+                            Text(
+                                meal?.title ?: stringResource(R.string.nothing_planned),
+                                color = if (meal == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                            )
+                            if (hasRecipe) RecipeMark()
+                        }
                     }
                 }
             }

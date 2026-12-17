@@ -18,6 +18,10 @@ private fun String.capitalised(locale: Locale) = replaceFirstChar { it.titlecase
 fun dateText(date: LocalDate, locale: Locale): String =
     DateTimeFormatter.ofPattern("EEEE d MMM", locale).format(date).capitalised(locale)
 
+/** "Sam. 19" or "Sat 19", for the day picker of the week. */
+fun shortDayText(date: LocalDate, locale: Locale): String =
+    DateTimeFormatter.ofPattern("EEE d", locale).format(date).capitalised(locale)
+
 /** "17 – 23 déc. 2026", repeating the month and the year only when they differ. */
 fun periodText(start: LocalDate, end: LocalDate, locale: Locale): String {
     val full = DateTimeFormatter.ofPattern("d MMM yyyy", locale)
