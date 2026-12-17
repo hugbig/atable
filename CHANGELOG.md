@@ -14,3 +14,7 @@ All notable changes to this project are documented in this file. The format foll
   permission and cloud backup turned off.
 - Reading and validation of `menu.json`: a menu wrapped in chat prose or a code fence is accepted,
   an invalid one is refused with a precise reason, and tolerated oddities are reported as warnings.
+  Hostile content (a megabyte of code fences, very deep nesting, dates in the year 999999999) is
+  refused quickly instead of freezing or crashing the app.
+- The rule that picks the meal to show: breakfast from midnight, lunch from 11:00, dinner from
+  18:00, empty slots skipped, with the next change computed across daylight saving changes.
