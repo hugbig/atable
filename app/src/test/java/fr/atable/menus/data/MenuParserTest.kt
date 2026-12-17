@@ -228,8 +228,52 @@ class MenuParserTest {
 
     @Test
     fun `a very long period is refused instead of flooding warnings`() {
-        val text = """{"schemaVersion":1,"periodStart":"2026-01-01","periodEnd":"9999-12-31","days":[{"date":"2026-01-01"}]}"""
+        val text = """{"schemaVersion":1,"periodStart":"2026-01-01","periodEnd":"2028-01-01","days":[{"date":"2026-01-01"}]}"""
         assertEquals(ImportError.PeriodTooLong, failure(text))
+    }
+
+    @Test(timeout = 5_000)
+    fun `a megabyte of unclosed code fences is refused quickly`() {
+        val hostile = "```{".repeat(MAX_IMPORT_BYTES / 4)
+        assertEquals(ImportError.NotAMenu, failure(hostile))
+    }
+
+    @Test(timeout = 5_000)
+    fun `a megabyte of fences around braces is refused quickly`() {
+        val hostile = "```json {".repeat(MAX_IMPORT_BYTES / 16) + "```"
+        assertEquals(ImportError.NotAMenu, failure(hostile))
+    }
+
+    @Test
+    fun `a deeply nested value is refused instead of exhausting the stack`() {
+        val depth = 200_000
+        val nested = "[".repeat(depth) + "]".repeat(depth)
+        val recipes = ""","recipes":[{"id":"r","title":"R","servings":$nested}]"""
+        assertEquals(ImportError.NotAMenu, failure(oneDay(""""date":"2026-12-19","lunch":{"title":"A"}""", recipes)))
+        assertEquals(ImportError.NotAMenu, failure(oneDay(""""date":"2026-12-19","lunch":{"title":"A"}""", ""","unknown":$nested""")))
+    }
+
+    @Test
+    fun `brackets inside a text do not count as nesting`() {
+        val title = "[".repeat(100) + " \\\" {{{"
+        val result = success(oneDay(""""date":"2026-12-19","lunch":{"title":"$title"}"""))
+        assertEquals("[".repeat(100) + " \" {{{", result.menu.days.single().meals[Slot.LUNCH]!!.title)
+    }
+
+    @Test
+    fun `a date far outside any real menu is refused`() {
+        val far = "+999999999-12-31"
+        val text = """{"schemaVersion":1,"periodStart":"$far","periodEnd":"$far","days":[{"date":"$far"}]}"""
+        assertEquals(ImportError.InvalidDate(far), failure(text))
+        assertEquals(ImportError.InvalidDate("1999-12-31"), failure(example.replace("\"periodStart\": \"2026-12-17\"", "\"periodStart\": \"1999-12-31\"")))
+        assertEquals(ImportError.InvalidDate("2101-01-01"), failure(example.replace("\"periodEnd\": \"2026-12-23\"", "\"periodEnd\": \"2101-01-01\"")))
+    }
+
+    @Test
+    fun `a menu on the last accepted day is read without overflow`() {
+        val last = "2100-12-31"
+        val text = """{"schemaVersion":1,"periodStart":"$last","periodEnd":"$last","days":[{"date":"$last","lunch":{"title":"A"}}]}"""
+        assertEquals(emptyList<ImportWarning>(), success(text).warnings)
     }
 
     @Test

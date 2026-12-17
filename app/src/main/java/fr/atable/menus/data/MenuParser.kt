@@ -50,25 +50,64 @@ sealed interface ParseResult {
 }
 
 private const val SUPPORTED_VERSION = 1
-private val FENCE = Regex("```(?:json)?\\s*(\\{.*})\\s*```", RegexOption.DOT_MATCHES_ALL)
+private const val FENCE = "```"
+
+/** Deepest nesting of objects and arrays accepted. The format itself needs six levels. */
+private const val MAX_DEPTH = 32
+
+/** Years accepted for a menu date. Outside this range, date arithmetic could overflow. */
+private val ACCEPTED_YEARS = 2000..2100
+
 private val json = Json { ignoreUnknownKeys = true }
 
 /**
  * Finds the JSON object inside [text], which may be a bare file or a chat message with prose and a
  * code fence around it. Returns null when there is no object at all.
+ *
+ * Plain index searches only: the content is untrusted and may be a megabyte of anything, so no
+ * regular expression that could backtrack.
  */
 fun extractJson(text: String): String? {
-    FENCE.find(text)?.let { return it.groupValues[1] }
-    val start = text.indexOf('{')
-    val end = text.lastIndexOf('}')
-    return if (start in 0 until end) text.substring(start, end + 1) else null
+    var from = 0
+    var until = text.length
+    val opening = text.indexOf(FENCE)
+    val closing = text.lastIndexOf(FENCE)
+    if (opening in 0 until closing) {
+        from = opening + FENCE.length
+        until = closing
+    }
+    val start = text.indexOf('{', from)
+    val end = text.lastIndexOf('}', until - 1)
+    return if (start in from until end) text.substring(start, end + 1) else null
+}
+
+/** True when objects and arrays are nested deeper than [MAX_DEPTH], ignoring brackets inside texts. */
+private fun isNestedTooDeep(json: String): Boolean {
+    var depth = 0
+    var inString = false
+    var escaped = false
+    for (char in json) {
+        when {
+            escaped -> escaped = false
+            inString -> when (char) {
+                '\\' -> escaped = true
+                '"' -> inString = false
+            }
+            char == '"' -> inString = true
+            char == '{' || char == '[' -> if (++depth > MAX_DEPTH) return true
+            char == '}' || char == ']' -> depth--
+        }
+    }
+    return false
 }
 
 /** Reads and validates a `menu.json` content. Never throws: the content is untrusted. */
 fun parseMenu(text: String): ParseResult {
     if (text.toByteArray(Charsets.UTF_8).size > MAX_IMPORT_BYTES) return ParseResult.Failure(ImportError.TooLarge)
+    val candidate = extractJson(text) ?: return ParseResult.Failure(ImportError.NotAMenu)
+    if (isNestedTooDeep(candidate)) return ParseResult.Failure(ImportError.NotAMenu)
     val dto = try {
-        json.decodeFromString<MenuDto>(extractJson(text) ?: return ParseResult.Failure(ImportError.NotAMenu))
+        json.decodeFromString<MenuDto>(candidate)
     } catch (_: SerializationException) {
         return ParseResult.Failure(ImportError.NotAMenu)
     } catch (_: IllegalArgumentException) {
@@ -83,10 +122,14 @@ fun parseMenu(text: String): ParseResult {
 
 private class Refused(val error: ImportError) : Exception()
 
-private fun date(value: String): LocalDate = try {
-    LocalDate.parse(value)
-} catch (_: DateTimeParseException) {
-    throw Refused(ImportError.InvalidDate(value))
+private fun date(value: String): LocalDate {
+    val parsed = try {
+        LocalDate.parse(value)
+    } catch (_: DateTimeParseException) {
+        throw Refused(ImportError.InvalidDate(value))
+    }
+    if (parsed.year !in ACCEPTED_YEARS) throw Refused(ImportError.InvalidDate(value))
+    return parsed
 }
 
 private fun validate(dto: MenuDto): ParseResult.Success {
@@ -124,9 +167,10 @@ private fun validate(dto: MenuDto): ParseResult.Success {
         DayMenu(dayDate, meals)
     }.sortedBy { it.date }
 
-    generateSequence(start) { it.plusDays(1) }.takeWhile { it <= end }
-        .filter { it !in seen }
-        .forEach { warnings += ImportWarning.MissingDay(it) }
+    for (offset in 0..ChronoUnit.DAYS.between(start, end)) {
+        val expected = start.plusDays(offset)
+        if (expected !in seen) warnings += ImportWarning.MissingDay(expected)
+    }
 
     val menu = Menu(
         title = dto.title?.trim()?.takeIf { it.isNotEmpty() },
