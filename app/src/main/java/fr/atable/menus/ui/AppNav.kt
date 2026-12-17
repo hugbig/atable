@@ -33,6 +33,7 @@ enum class Tab(val label: Int, val icon: Int) {
     HOME(R.string.tab_home, R.drawable.ic_tab_home),
     WEEK(R.string.tab_week, R.drawable.ic_tab_week),
     MENUS(R.string.tab_menus, R.drawable.ic_tab_menus),
+    SETTINGS(R.string.tab_settings, R.drawable.ic_tab_settings),
 }
 
 /**
@@ -54,6 +55,7 @@ fun AppNav(
     onPaste: () -> Unit,
     onPickFile: () -> Unit,
     onDeleteMenu: () -> Unit,
+    settingsScreen: @Composable (Modifier) -> Unit,
 ) {
     val menu = stored?.menu
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
@@ -122,6 +124,7 @@ fun AppNav(
             showShopping -> ShoppingScreen(shoppingList, checkedShopping, onToggleShopping, onBack = { shoppingOpen = false }, modifier)
             tab == Tab.HOME -> HomeScreen(menu, times, onOpenMenus = { tab = Tab.MENUS }, onOpenMeal = openMealTarget, modifier)
             tab == Tab.WEEK -> WeekScreen(menu, onOpenMeal = openMealTarget, onOpenMenus = { tab = Tab.MENUS }, modifier)
+            tab == Tab.SETTINGS -> settingsScreen(modifier)
             else -> MenusScreen(
                 stored,
                 onPaste,

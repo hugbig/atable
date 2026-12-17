@@ -11,6 +11,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -19,8 +20,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import fr.atable.menus.ATableApp
+import androidx.compose.ui.Modifier
+import fr.atable.menus.domain.Menu
 import fr.atable.menus.domain.SwitchTimes
+import fr.atable.menus.domain.WidgetFormat
+import fr.atable.menus.domain.WidgetStyle
 import fr.atable.menus.ui.importing.ImportViewModel
+import fr.atable.menus.ui.settings.SettingsScreen
+import fr.atable.menus.ui.settings.SettingsViewModel
+import fr.atable.menus.ui.settings.previewContent
 import fr.atable.menus.ui.theme.ATableTheme
 import fr.atable.menus.widget.WidgetUpdater
 import kotlinx.coroutines.launch
@@ -33,6 +41,10 @@ class MainActivity : ComponentActivity() {
 
     private val importViewModel: ImportViewModel by viewModels {
         viewModelFactory { initializer { ImportViewModel(app.repository) } }
+    }
+
+    private val settingsViewModel: SettingsViewModel by viewModels {
+        viewModelFactory { initializer { SettingsViewModel(app.settings, onChanged = { WidgetUpdater.updateAll(app) }) } }
     }
 
     /** Where a tap on a widget asked to go; consumed by the navigation once the menu is loaded. */
@@ -67,9 +79,29 @@ class MainActivity : ComponentActivity() {
                     onPaste = ::paste,
                     onPickFile = { picker.launch(PICKABLE_TYPES) },
                     onDeleteMenu = { app.scope.launch { app.repository.delete() } },
+                    settingsScreen = { modifier -> Settings(stored?.menu, times, modifier) },
                 )
             }
         }
+    }
+
+    @Composable
+    private fun Settings(menu: Menu?, times: SwitchTimes, modifier: Modifier) {
+        val error by settingsViewModel.error.collectAsStateWithLifecycle()
+        val styles = WidgetFormat.entries.associateWith { format ->
+            app.settings.style(format).collectAsStateWithLifecycle(WidgetStyle.default(format)).value
+        }
+        val now = rememberNow()
+        SettingsScreen(
+            times = times,
+            error = error,
+            styles = styles,
+            preview = { format, style -> previewContent(this, menu, now, times, format, style) },
+            onLunch = settingsViewModel::setLunch,
+            onDinner = settingsViewModel::setDinner,
+            onStyle = settingsViewModel::setStyle,
+            modifier = modifier,
+        )
     }
 
     override fun onStart() {

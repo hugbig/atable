@@ -40,3 +40,7 @@ All notable changes to this project are documented in this file. The format foll
   on while cooking). A tap on a widget opens the recipe of the meal shown, or Home when it has
   none.
 - Shopping list, from the Menus tab, with ticks that are kept until the next menu.
+- Settings tab: the times at which lunch and dinner take over, and for each widget format its
+  accent, background and text colours (a palette or a typed code), the opacity of the background
+  and whether the image is shown, with a live preview and a warning when the text would be hard
+  to read. Changes apply to the placed widgets at once.

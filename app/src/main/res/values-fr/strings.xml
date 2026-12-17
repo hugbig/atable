@@ -98,4 +98,26 @@
     <string name="recipe_step">Étape %1$d</string>
     <string name="recipe_step_titled">%1$d. %2$s</string>
     <string name="shopping_title">Liste de courses</string>
+
+    <!-- Settings -->
+    <string name="tab_settings">Réglages</string>
+    <string name="settings_times_title">Heures des repas</string>
+    <string name="settings_times_hint">Le petit-déjeuner s\'affiche à partir de minuit.</string>
+    <string name="settings_lunch">Déjeuner à partir de %1$s</string>
+    <string name="settings_dinner">Dîner à partir de %1$s</string>
+    <string name="settings_error_order">Le déjeuner doit commencer avant le dîner.</string>
+    <string name="action_change">Modifier</string>
+    <string name="action_ok">OK</string>
+    <string name="settings_widgets_title">Widgets</string>
+    <string name="format_large">Grand (4 × 2)</string>
+    <string name="format_small">Petit (2 × 2)</string>
+    <string name="color_accent">Couleur d\'accent</string>
+    <string name="color_background">Couleur du fond</string>
+    <string name="color_text">Couleur du texte</string>
+    <string name="settings_hex_label">Code couleur</string>
+    <string name="settings_hex_error">Six chiffres ou lettres de A à F, par exemple #FF4545.</string>
+    <string name="settings_opacity">Opacité du fond : %1$d %%</string>
+    <string name="settings_show_image">Afficher l\'image</string>
+    <string name="settings_low_contrast">Le texte risque d\'être peu lisible sur ce fond.</string>
+    <string name="preview_sample_title">Fondue savoyarde</string>
 </resources>

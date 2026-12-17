@@ -96,4 +96,26 @@
     <string name="recipe_step">Step %1$d</string>
     <string name="recipe_step_titled">%1$d. %2$s</string>
     <string name="shopping_title">Shopping list</string>
+
+    <!-- Settings -->
+    <string name="tab_settings">Settings</string>
+    <string name="settings_times_title">Meal times</string>
+    <string name="settings_times_hint">Breakfast is shown from midnight.</string>
+    <string name="settings_lunch">Lunch from %1$s</string>
+    <string name="settings_dinner">Dinner from %1$s</string>
+    <string name="settings_error_order">Lunch must start before dinner.</string>
+    <string name="action_change">Change</string>
+    <string name="action_ok">OK</string>
+    <string name="settings_widgets_title">Widgets</string>
+    <string name="format_large">Large (4 × 2)</string>
+    <string name="format_small">Small (2 × 2)</string>
+    <string name="color_accent">Accent colour</string>
+    <string name="color_background">Background colour</string>
+    <string name="color_text">Text colour</string>
+    <string name="settings_hex_label">Colour code</string>
+    <string name="settings_hex_error">Six digits or letters from A to F, such as #FF4545.</string>
+    <string name="settings_opacity">Background opacity: %1$d%%</string>
+    <string name="settings_show_image">Show the image</string>
+    <string name="settings_low_contrast">The text may be hard to read on this background.</string>
+    <string name="preview_sample_title">Cheese fondue</string>
 </resources>
