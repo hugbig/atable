@@ -1,6 +1,10 @@
 package fr.atable.menus.data
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.mutablePreferencesOf
+import fr.atable.menus.domain.Accent
+import fr.atable.menus.domain.Mocha
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.domain.WidgetFormat
 import fr.atable.menus.domain.WidgetStyle
@@ -49,7 +53,7 @@ class SettingsStoreTest {
     @Test
     fun `the large widget shows an image by default, the small one does not`() = scope.runTest {
         val large = settings.style(WidgetFormat.LARGE).first()
-        assertEquals(WidgetStyle(0xFFFF4545.toInt(), 0xFF000000.toInt(), 100, 0xFFFFFFFF.toInt(), showImage = true), large)
+        assertEquals(WidgetStyle(Accent.RED.argb, Mocha.BASE, 100, Mocha.TEXT, showImage = true), large)
         assertEquals(large.copy(showImage = false), settings.style(WidgetFormat.SMALL).first())
     }
 
@@ -78,5 +82,76 @@ class SettingsStoreTest {
         assertEquals(setOf("Boucherie|1 poulet"), settings.checkedShopping.first())
         settings.clearChecked()
         assertEquals(emptySet<String>(), settings.checkedShopping.first())
+    }
+
+    @Test
+    fun `the accent is red until another one is chosen`() = scope.runTest {
+        assertEquals(Accent.RED, settings.accent.first())
+        settings.setAccent(Accent.MAUVE)
+        assertEquals(Accent.MAUVE, settings.accent.first())
+    }
+
+    @Test
+    fun `a widget left as it is follows the accent of the app`() = scope.runTest {
+        settings.setAccent(Accent.PEACH)
+        assertEquals(WidgetStyle.default(WidgetFormat.LARGE, Accent.PEACH), settings.style(WidgetFormat.LARGE).first())
+    }
+
+    @Test
+    fun `a widget whose opacity alone was changed still follows the accent`() = scope.runTest {
+        settings.setStyle(WidgetFormat.LARGE, WidgetStyle.default(WidgetFormat.LARGE).copy(backgroundAlpha = 60))
+        settings.setAccent(Accent.MAUVE)
+        assertEquals(
+            WidgetStyle.default(WidgetFormat.LARGE, Accent.MAUVE).copy(backgroundAlpha = 60),
+            settings.style(WidgetFormat.LARGE).first(),
+        )
+    }
+
+    @Test
+    fun `a widget with its own accent keeps it when the app accent changes`() = scope.runTest {
+        val own = WidgetStyle.default(WidgetFormat.SMALL).copy(accent = Mocha.BLUE)
+        settings.setStyle(WidgetFormat.SMALL, own)
+        settings.setAccent(Accent.MAUVE)
+        assertEquals(own, settings.style(WidgetFormat.SMALL).first())
+    }
+
+    @Test
+    fun `going back to the default colour makes the widget follow the accent again`() = scope.runTest {
+        val default = WidgetStyle.default(WidgetFormat.SMALL)
+        settings.setStyle(WidgetFormat.SMALL, default.copy(accent = Mocha.BLUE))
+        settings.setStyle(WidgetFormat.SMALL, default)
+        settings.setAccent(Accent.PEACH)
+        assertEquals(Accent.PEACH.argb, settings.style(WidgetFormat.SMALL).first().accent)
+    }
+
+    @Test
+    fun `the colours of the old defaults are dropped once, the others are kept`() {
+        val accent = intPreferencesKey("widget_large_accent")
+        val background = intPreferencesKey("widget_large_background")
+        val text = intPreferencesKey("widget_large_text")
+        val alpha = intPreferencesKey("widget_large_background_alpha")
+        val smallAccent = intPreferencesKey("widget_small_accent")
+        val old = mutablePreferencesOf(
+            accent to 0xFFFF4545.toInt(),
+            background to 0xFF000000.toInt(),
+            text to 0xFFFFFFFF.toInt(),
+            alpha to 60,
+            smallAccent to 0xFF5AA9FF.toInt(),
+        )
+        assertTrue(needsOldDefaultsDropped(old))
+        val migrated = dropOldDefaults(old)
+        assertEquals(null, migrated[accent])
+        assertEquals(null, migrated[background])
+        assertEquals(null, migrated[text])
+        assertEquals(60, migrated[alpha])
+        assertEquals(0xFF5AA9FF.toInt(), migrated[smallAccent])
+        assertFalse(needsOldDefaultsDropped(migrated))
+    }
+
+    @Test
+    fun `pure black chosen after the clean-up is kept`() {
+        val background = intPreferencesKey("widget_large_background")
+        val chosen = dropOldDefaults(mutablePreferencesOf()).toMutablePreferences().apply { this[background] = 0xFF000000.toInt() }
+        assertFalse(needsOldDefaultsDropped(chosen))
     }
 }

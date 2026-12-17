@@ -3,6 +3,7 @@ package fr.atable.menus.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -101,7 +102,7 @@ fun AppNav(
     Scaffold(
         bottomBar = {
             if (!overTabs) {
-                NavigationBar {
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
                     Tab.entries.forEach { entry ->
                         NavigationBarItem(
                             selected = tab == entry,

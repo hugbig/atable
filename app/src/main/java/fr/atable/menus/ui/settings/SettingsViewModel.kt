@@ -3,6 +3,7 @@ package fr.atable.menus.ui.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fr.atable.menus.data.SettingsStore
+import fr.atable.menus.domain.Accent
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.domain.WidgetFormat
 import fr.atable.menus.domain.WidgetStyle
@@ -47,6 +48,13 @@ class SettingsViewModel(
             } else {
                 _error.value = SettingsError.LUNCH_NOT_BEFORE_DINNER
             }
+        }
+    }
+
+    fun setAccent(accent: Accent) {
+        viewModelScope.launch {
+            settings.setAccent(accent)
+            onChanged()
         }
     }
 

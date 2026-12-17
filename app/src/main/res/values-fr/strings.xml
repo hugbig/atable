@@ -108,6 +108,11 @@
     <string name="settings_error_order">Le déjeuner doit commencer avant le dîner.</string>
     <string name="action_change">Modifier</string>
     <string name="action_ok">OK</string>
+    <string name="settings_appearance_title">Apparence</string>
+    <string name="settings_accent_hint">Les widgets suivent cette couleur tant que vous ne leur en donnez pas une.</string>
+    <string name="accent_red">Rouge</string>
+    <string name="accent_mauve">Mauve</string>
+    <string name="accent_peach">Pêche</string>
     <string name="settings_widgets_title">Widgets</string>
     <string name="format_large">Grand (4 × 2)</string>
     <string name="format_small">Petit (2 × 2)</string>
@@ -115,7 +120,7 @@
     <string name="color_background">Couleur du fond</string>
     <string name="color_text">Couleur du texte</string>
     <string name="settings_hex_label">Code couleur</string>
-    <string name="settings_hex_error">Six chiffres ou lettres de A à F, par exemple #FF4545.</string>
+    <string name="settings_hex_error">Six chiffres ou lettres de A à F, par exemple #F38BA8.</string>
     <string name="settings_opacity">Opacité du fond : %1$d %%</string>
     <string name="settings_show_image">Afficher l\'image</string>
     <string name="settings_low_contrast">Le texte risque d\'être peu lisible sur ce fond.</string>

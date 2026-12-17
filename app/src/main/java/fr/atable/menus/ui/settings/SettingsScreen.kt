@@ -5,6 +5,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -52,6 +54,8 @@ import fr.atable.menus.R
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.domain.WidgetFormat
 import fr.atable.menus.domain.WidgetStyle
+import fr.atable.menus.domain.Accent
+import fr.atable.menus.domain.Mocha
 import fr.atable.menus.domain.parseHexColor
 import fr.atable.menus.ui.locale
 import fr.atable.menus.widget.WidgetContent
@@ -61,9 +65,16 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** Eight colours that work on a phone's home screen. No green: the owner does not want any. */
-private val PALETTE = listOf(0xFFFF4545, 0xFFFF9F45, 0xFFFFD645, 0xFF5AA9FF, 0xFFB58CFF, 0xFFFFFFFF, 0xFF202024, 0xFF000000)
-    .map { it.toInt() }
+private const val BLACK = 0xFF000000.toInt()
+private const val WHITE = 0xFFFFFFFF.toInt()
+
+/**
+ * The Mocha colours that work on a phone's home screen, with pure black for AMOLED screens.
+ * No green: the owner does not want any.
+ */
+private val PALETTE = listOf(
+    Mocha.RED, Mocha.PEACH, Mocha.YELLOW, Mocha.BLUE, Mocha.MAUVE, Mocha.TEXT, WHITE, Mocha.SURFACE0, Mocha.BASE, Mocha.CRUST, BLACK,
+)
 
 private const val OPACITY_STEPS = 19
 private const val RGB_MASK = 0xFFFFFF
@@ -74,6 +85,8 @@ private fun hexText(color: Int) = "#%06X".format(Locale.ROOT, color and RGB_MASK
 fun SettingsScreen(
     times: SwitchTimes,
     error: SettingsError?,
+    accent: Accent,
+    onAccent: (Accent) -> Unit,
     styles: Map<WidgetFormat, WidgetStyle>,
     /** What each widget shows right now, or a sample when there is no menu. */
     preview: (WidgetFormat, WidgetStyle) -> WidgetContent,
@@ -100,6 +113,9 @@ fun SettingsScreen(
                 Text(stringResource(R.string.settings_error_order), color = MaterialTheme.colorScheme.error)
             }
         }
+        Section(stringResource(R.string.settings_appearance_title)) {
+            AccentRow(accent, onAccent)
+        }
         Section(stringResource(R.string.settings_widgets_title)) {
             var format by rememberSaveable { mutableStateOf(WidgetFormat.LARGE) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -111,7 +127,7 @@ fun SettingsScreen(
                     )
                 }
             }
-            val style = styles[format] ?: WidgetStyle.default(format)
+            val style = styles[format] ?: WidgetStyle.default(format, accent)
             StyleEditor(format, style, preview) { onStyle(format, it) }
         }
     }
@@ -156,11 +172,37 @@ private fun StyleEditor(
     }
 }
 
+private fun accentName(accent: Accent) = when (accent) {
+    Accent.RED -> R.string.accent_red
+    Accent.MAUVE -> R.string.accent_mauve
+    Accent.PEACH -> R.string.accent_peach
+}
+
+/** The accent of the whole app. A widget follows it until it is given a colour of its own. */
+@Composable
+private fun AccentRow(accent: Accent, onAccent: (Accent) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.color_accent), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.settings_accent_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Accent.entries.forEach { entry ->
+                FilterChip(
+                    selected = entry == accent,
+                    onClick = { onAccent(entry) },
+                    label = { Text(stringResource(accentName(entry))) },
+                    leadingIcon = { Box(Modifier.size(16.dp).clip(CircleShape).background(Color(entry.argb))) },
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ColorRow(label: Int, format: WidgetFormat, color: Int, onColor: (Int) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(label), style = MaterialTheme.typography.titleSmall)
-        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+        FlowRow(modifier = Modifier.fillMaxWidth()) {
             PALETTE.forEach { swatch ->
                 val selected = swatch == color
                 Box(

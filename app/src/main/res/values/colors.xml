@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Catppuccin Mocha: base and mantle. -->
+    <color name="mocha_base">#FF1E1E2E</color>
+    <color name="mocha_mantle">#FF181825</color>
+    <color name="launcher_background">@color/mocha_base</color>
+</resources>

@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import fr.atable.menus.R
 import fr.atable.menus.data.squareJpeg
 import fr.atable.menus.domain.Menu
+import fr.atable.menus.domain.Accent
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.domain.WidgetFormat
 import fr.atable.menus.domain.WidgetStyle
@@ -66,7 +67,8 @@ class MainActivity : ComponentActivity() {
         // Only for a fresh launch: after a rotation the same intent must not be imported again.
         if (savedInstanceState == null) handle(intent)
         setContent {
-            ATableTheme {
+            val accent by app.settings.accent.collectAsStateWithLifecycle(Accent.RED)
+            ATableTheme(accent) {
                 val loaded by app.repository.loaded.collectAsStateWithLifecycle()
                 val stored by app.repository.menu.collectAsStateWithLifecycle()
                 val times by app.settings.switchTimes.collectAsStateWithLifecycle(SwitchTimes())
@@ -98,7 +100,7 @@ class MainActivity : ComponentActivity() {
                     onPaste = ::paste,
                     onPickFile = { picker.launch(PICKABLE_TYPES) },
                     onDeleteMenu = { app.scope.launch { app.repository.delete() } },
-                    settingsScreen = { modifier -> Settings(stored?.menu, times, modifier) },
+                    settingsScreen = { modifier -> Settings(stored?.menu, times, accent, modifier) },
                     photoCount = photoCount,
                     photosScreen = { modifier, onBack ->
                         PhotosScreen(
@@ -121,15 +123,17 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun Settings(menu: Menu?, times: SwitchTimes, modifier: Modifier) {
+    private fun Settings(menu: Menu?, times: SwitchTimes, accent: Accent, modifier: Modifier) {
         val error by settingsViewModel.error.collectAsStateWithLifecycle()
         val styles = WidgetFormat.entries.associateWith { format ->
-            app.settings.style(format).collectAsStateWithLifecycle(WidgetStyle.default(format)).value
+            app.settings.style(format).collectAsStateWithLifecycle(WidgetStyle.default(format, accent)).value
         }
         val now = rememberNow()
         SettingsScreen(
             times = times,
             error = error,
+            accent = accent,
+            onAccent = settingsViewModel::setAccent,
             styles = styles,
             preview = { format, style -> previewContent(this, menu, now, times, format, style) },
             onLunch = settingsViewModel::setLunch,

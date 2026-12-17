@@ -8,6 +8,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import fr.atable.menus.data.MenuRepository
 import fr.atable.menus.data.MenuStore
 import fr.atable.menus.data.PhotoStore
+import fr.atable.menus.data.SETTINGS_MIGRATIONS
 import fr.atable.menus.data.SettingsStore
 import fr.atable.menus.widget.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
@@ -16,7 +17,10 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.io.File
 
-private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    produceMigrations = { SETTINGS_MIGRATIONS },
+)
 
 /** Holds the few objects shared by the screens and the widgets. */
 class ATableApp : Application() {

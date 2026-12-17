@@ -49,10 +49,17 @@ All notable changes to this project are documented in this file. The format foll
   kept for later menus that have the same dish.
 - An illustration for each of the 31 dish families, and one for each meal slot when the menu
   gives no family. Drawn for this project (`design/illustrations/`).
+- An adaptive launcher icon showing the logo of the app, a cloche on its tray
+  (`design/logo.svg`).
 - Six more dish families: `seafood`, `asian`, `tacos_wraps`, `barbecue`, `legumes` and
   `eating_out`, 31 in all.
 
 ### Changed
+
+- The app and the widgets now use the Catppuccin Mocha colours, with an accent chosen in the
+  settings among red (the default), mauve and peach. A widget follows the accent of the app until
+  it is given its own colour; widgets still on the former black, red and white defaults take the
+  new ones. The colour palette of the settings offers the Mocha colours, pure black and white.
 
 - The minimum Android version is now 9 (API 28), so that every photo follows the orientation
   recorded by the camera.

@@ -17,12 +17,15 @@ data class WidgetStyle(
     val showImage: Boolean,
 ) {
     companion object {
-        /** AMOLED black and red. Only the large format has room for an image by default. */
-        fun default(format: WidgetFormat) = WidgetStyle(
-            accent = 0xFFFF4545.toInt(),
-            background = 0xFF000000.toInt(),
+        /**
+         * The Mocha background and text with the [accent] of the app. Only the large format has
+         * room for an image by default.
+         */
+        fun default(format: WidgetFormat, accent: Accent = Accent.RED) = WidgetStyle(
+            accent = accent.argb,
+            background = Mocha.BASE,
             backgroundAlpha = 100,
-            text = 0xFFFFFFFF.toInt(),
+            text = Mocha.TEXT,
             showImage = format == WidgetFormat.LARGE,
         )
     }

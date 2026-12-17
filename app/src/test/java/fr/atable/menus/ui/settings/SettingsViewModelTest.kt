@@ -2,6 +2,7 @@ package fr.atable.menus.ui.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import fr.atable.menus.data.SettingsStore
+import fr.atable.menus.domain.Accent
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.domain.WidgetFormat
 import fr.atable.menus.domain.WidgetStyle
@@ -101,5 +102,12 @@ class SettingsViewModelTest {
     fun `an accent that cannot be read on the background is flagged too`() {
         val style = WidgetStyle(accent = 0xFF101010.toInt(), background = black, backgroundAlpha = 100, text = white, showImage = false)
         assertTrue(lowContrast(style))
+    }
+
+    @Test
+    fun `choosing an accent keeps it and redraws the widgets`() = scope.runTest {
+        viewModel.setAccent(Accent.MAUVE)
+        assertEquals(Accent.MAUVE, settings.accent.first())
+        assertEquals(1, updates)
     }
 }
