@@ -1,0 +1,23 @@
+# Local working folders, never published
+.claude/
+.superpowers/
+docs/
+prive/
+
+# Real menus and personal documents
+*.docx
+
+# Android / Gradle
+local.properties
+.gradle/
+build/
+captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Editors
+.idea/
+.vscode/
+*.iml
