@@ -1,0 +1,31 @@
+package fr.atable.menus
+
+import android.app.Application
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStore
+import fr.atable.menus.data.MenuRepository
+import fr.atable.menus.data.MenuStore
+import fr.atable.menus.data.SettingsStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+
+private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+/** Holds the few objects shared by the screens and the widgets. */
+class ATableApp : Application() {
+    /** For work that must outlive a screen, such as loading the menu at startup. */
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    val settings: SettingsStore by lazy { SettingsStore(settingsDataStore) }
+
+    val repository: MenuRepository by lazy { MenuRepository(MenuStore(filesDir)) }
+
+    override fun onCreate() {
+        super.onCreate()
+        scope.launch { repository.load() }
+    }
+}

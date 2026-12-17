@@ -1,41 +1,94 @@
 package fr.atable.menus.ui
 
+import android.content.ClipboardManager
+import android.content.ContentResolver
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
-import fr.atable.menus.R
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.core.content.IntentCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import fr.atable.menus.ATableApp
+import fr.atable.menus.domain.SwitchTimes
+import fr.atable.menus.ui.importing.ImportViewModel
+import fr.atable.menus.ui.theme.ATableTheme
+import kotlinx.coroutines.launch
+
+/** File types offered by the file picker. Claude's menu.json may be announced under any of them. */
+private val PICKABLE_TYPES = arrayOf("application/json", "text/*", "application/octet-stream")
 
 class MainActivity : ComponentActivity() {
+    private val app get() = application as ATableApp
+
+    private val importViewModel: ImportViewModel by viewModels {
+        viewModelFactory { initializer { ImportViewModel(app.repository) } }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { PlaceholderScreen() }
-    }
-}
-
-private val Accent = Color(0xFFFF4545)
-
-@Composable
-private fun PlaceholderScreen() {
-    MaterialTheme(colorScheme = darkColorScheme(primary = Accent, background = Color.Black)) {
-        Column(
-            modifier = Modifier.fillMaxSize().background(Color.Black),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(stringResource(R.string.app_name), color = Accent, style = MaterialTheme.typography.displaySmall)
-            Text(stringResource(R.string.home_empty_title), color = Color.White)
+        enableEdgeToEdge()
+        // Only for a fresh launch: after a rotation the same intent must not be imported again.
+        if (savedInstanceState == null) handle(intent)
+        setContent {
+            ATableTheme {
+                val loaded by app.repository.loaded.collectAsStateWithLifecycle()
+                val stored by app.repository.menu.collectAsStateWithLifecycle()
+                val times by app.settings.switchTimes.collectAsStateWithLifecycle(SwitchTimes())
+                val importState by importViewModel.state.collectAsStateWithLifecycle()
+                val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                    if (uri != null) importFrom(uri)
+                }
+                AppNav(
+                    loaded = loaded,
+                    stored = stored,
+                    times = times,
+                    importState = importState,
+                    onConfirmImport = importViewModel::confirm,
+                    onCancelImport = importViewModel::cancel,
+                    onPaste = { importViewModel.receiveText(clipboardText()) },
+                    onPickFile = { picker.launch(PICKABLE_TYPES) },
+                    onDeleteMenu = { app.scope.launch { app.repository.delete() } },
+                )
+            }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handle(intent)
+    }
+
+    /** Starts an import when the app is opened from the share sheet or on a file. */
+    private fun handle(intent: Intent?) {
+        when (intent?.action) {
+            Intent.ACTION_SEND -> {
+                val stream = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                if (stream != null) importFrom(stream) else importViewModel.receiveText(intent.getStringExtra(Intent.EXTRA_TEXT))
+            }
+            Intent.ACTION_VIEW -> intent.data?.let(::importFrom)
+        }
+    }
+
+    private fun importFrom(uri: Uri) {
+        importViewModel.receiveStream {
+            // Only content the sender handed over: a file:// link could point anywhere, including
+            // into this app's own storage.
+            if (uri.scheme == ContentResolver.SCHEME_CONTENT) contentResolver.openInputStream(uri) else null
+        }
+    }
+
+    private fun clipboardText(): String? {
+        val clip = getSystemService(ClipboardManager::class.java)?.primaryClip ?: return null
+        if (clip.itemCount == 0) return null
+        return clip.getItemAt(0).coerceToText(this)?.toString()
     }
 }

@@ -1,5 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">À Table !</string>
-    <string name="home_empty_title">No menu yet</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_menus">Menus</string>
+    <string name="label_today_breakfast">This morning</string>
+    <string name="label_today_lunch">Lunch today</string>
+    <string name="label_today_dinner">Tonight</string>
+    <string name="label_tomorrow_breakfast">Tomorrow morning</string>
+    <string name="label_tomorrow_lunch">Tomorrow lunch</string>
+    <string name="label_tomorrow_dinner">Tomorrow evening</string>
+    <string name="label_later_breakfast">%1$s morning</string>
+    <string name="label_later_lunch">%1$s lunch</string>
+    <string name="label_later_dinner">%1$s evening</string>
+    <string name="slot_breakfast">Morning</string>
+    <string name="slot_lunch">Noon</string>
+    <string name="slot_dinner">Evening</string>
+    <string name="details_servings">serves %1$d</string>
+    <string name="nothing_planned">Nothing planned</string>
+    <string name="home_no_menu_title">No menu yet</string>
+    <string name="home_no_menu_body">In the Claude app, tap the menu.json file, then Share, then À Table !.</string>
+    <string name="home_finished_title">Menu finished</string>
+    <string name="home_finished_body">Import next week\'s menu to see the next meal.</string>
+    <string name="home_today">Today</string>
+    <string name="action_open_menus">Other ways to import</string>
+    <string name="menus_active_title">Active menu</string>
+    <string name="menus_imported_on">Imported on %1$s</string>
+    <string name="menus_none">No menu on this phone.</string>
+    <string name="menus_import_title">Import a menu</string>
+    <string name="menus_share_hint">The simplest way: in the Claude app, tap the menu.json file, then Share, then À Table !.</string>
+    <string name="action_paste">Paste menu</string>
+    <string name="action_pick_file">Choose a file</string>
+    <string name="action_delete_menu">Delete this menu</string>
+    <string name="delete_confirm_title">Delete this menu?</string>
+    <string name="delete_confirm_body">The app and the widgets will have nothing to show until you import another one.</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="review_title">Check the menu</string>
+    <string name="review_reading">Reading the menu…</string>
+    <string name="review_shopping_yes">Shopping list included</string>
+    <string name="review_shopping_no">No shopping list</string>
+    <string name="review_empty_title">Nothing planned for</string>
+    <string name="review_empty_slot">%1$s, %2$s</string>
+    <string name="review_warnings_title">Good to know</string>
+    <string name="action_use_menu">Use this menu</string>
+    <string name="review_keep_note">The current menu stays in place until you confirm.</string>
+    <string name="error_title">This menu cannot be imported</string>
+    <string name="error_not_a_menu">This is not a menu.json file. Ask Claude for the menu.json file and share that one.</string>
+    <string name="error_too_large">This file is too large to be a menu (over 1 MB).</string>
+    <string name="error_unsupported_version">This menu uses a format that this version of the app does not know.</string>
+    <string name="error_missing_period">The menu does not say which dates it covers (periodStart and periodEnd).</string>
+    <string name="error_reversed_period">The menu ends before it starts.</string>
+    <string name="error_period_too_long">The menu covers more than a year.</string>
+    <string name="error_invalid_date">“%1$s” is not a valid date.</string>
+    <string name="error_duplicate_day">%1$s appears twice in the menu.</string>
+    <string name="error_day_outside">%1$s is outside the period of the menu.</string>
+    <string name="error_no_days">The menu contains no day.</string>
+    <string name="error_empty">There is nothing to import: the content is empty.</string>
+    <string name="error_unreadable">This file cannot be read.</string>
+    <string name="error_save_failed">The menu could not be saved on the phone. The previous menu is still in place.</string>
+    <string name="warning_missing_day">%1$s is missing from the menu.</string>
+    <string name="warning_meal_without_title">%1$s, %2$s: a meal without a name was ignored.</string>
+    <string name="warning_unknown_recipe">%1$s, %2$s: the recipe “%3$s” was not found.</string>
+    <plurals name="review_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="review_meals">
+        <item quantity="one">%d planned meal</item>
+        <item quantity="other">%d planned meals</item>
+    </plurals>
+    <plurals name="review_recipes">
+        <item quantity="one">%d recipe</item>
+        <item quantity="other">%d recipes</item>
+    </plurals>
 </resources>

@@ -20,3 +20,7 @@ All notable changes to this project are documented in this file. The format foll
   18:00, empty slots skipped, with the next change computed across daylight saving changes.
 - Local storage: the active menu in one file replaced atomically, and the settings (meal change
   times, widget styles, shopping ticks). A damaged file is treated as no menu.
+- Importing a menu: from the share sheet, the clipboard or the file picker, with a review screen
+  before the current menu is replaced and a precise message when the content is refused.
+- Home and Menus screens, in English and French: the meal of the moment, today's three meals, the
+  active menu and its deletion.
