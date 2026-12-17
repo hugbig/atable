@@ -15,7 +15,7 @@ with Claude. Everything stays on the phone. There is no account, no server and n
 permission.
 
 > **Project status (December 2026).** Version 1 is feature-complete and in daily use on its test
-> phone. It has not been released yet: install it by building it yourself.
+> phone. It has not been released on a store: see [Install on a phone](#install-on-a-phone).
 
 *À table !* is what you call out in French when the meal is ready.
 
@@ -138,17 +138,34 @@ and tested on the build machine), `data` (reading and storage), `ui` (screens) a
   for this data.
 - This repository contains no real menu. The example is fictional.
 
-## Build and install
+## Install on a phone
 
-The app builds on Linux or WSL with the Android command-line SDK and installs on the phone with
-`adb`. It is not distributed on Google Play. No Android Studio and no emulator are needed.
+The app is not on Google Play. You install its APK file yourself, in one of two ways. Both need
+Android 9 or later.
 
-Each push to `main` also builds an APK, downloadable from the
-[Build workflow](https://github.com/hugbig/atable/actions/workflows/build.yml) runs. It is signed
-with a throwaway key, so Android will not install it over a build signed with another key:
-uninstall the app first, or build it yourself.
+### Option 1: install a ready-made APK, without a computer build
 
-### Requirements
+1. Sign in to GitHub and open the latest successful run of the
+   [Build workflow](https://github.com/hugbig/atable/actions/workflows/build.yml). At the bottom of
+   the page, under *Artifacts*, download `a-table-debug-apk`. GitHub only offers artifacts to
+   signed-in users.
+2. Unzip the download: it contains `app-debug.apk`. Get that file onto the phone, for example by
+   downloading it from the phone's own browser or by copying it over USB.
+3. On the phone, open the file from the file manager. Android asks once to allow that app (the
+   browser or the file manager) to install unknown apps: accept, then tap *Install*.
+4. If Play Protect warns that it does not know the developer, choose to install anyway. The app is
+   not signed by a store.
+
+These APKs are signed with a throwaway key that changes at every build. Android therefore refuses
+to install one over a previous install: uninstall À Table ! first, which erases its menu, photos
+and settings. To update without losing them, use option 2.
+
+### Option 2: build it and install it with `adb`
+
+This is how the app is updated in place, since every build made on the same computer is signed
+with the same key. It works on Linux or WSL, with no Android Studio and no emulator.
+
+**Requirements**
 
 - JDK 17 or later.
 - The [Android command-line tools](https://developer.android.com/studio#command-line-tools-only),
@@ -165,7 +182,7 @@ uninstall the app first, or build it yourself.
 
 The SDK takes about 650 MB and the Gradle cache about 1.1 GB after the first build.
 
-### Build
+**Build**
 
 ```sh
 ./gradlew :app:assembleDebug
@@ -173,17 +190,31 @@ The SDK takes about 650 MB and the Gradle cache about 1.1 GB after the first bui
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-### Install
+**Prepare the phone**
 
-Turn on *Developer options* and *USB debugging* (or *Wireless debugging*) on the phone, connect it,
-then:
+1. Open *Settings*, then *About phone* (on some phones, *About device* then *Version*), and tap
+   *Build number* seven times. This turns on *Developer options*.
+2. In *Developer options*, turn on *USB debugging*, or *Wireless debugging* to work without a
+   cable.
+
+**Connect and install**
+
+With a cable, plug the phone in and accept the *Allow USB debugging* prompt on its screen. Without
+a cable, the phone and the computer must be on the same Wi-Fi network: in *Wireless debugging*, tap
+*Pair device with pairing code*, then run the two commands with the addresses the phone shows (the
+pairing port and the connection port are different).
 
 ```sh
-adb devices
+adb pair 192.168.1.20:37000       # wireless only, once: type the pairing code when asked
+adb connect 192.168.1.20:41000    # wireless only
+adb devices                       # the phone must be listed as "device"
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### Use
+`adb` is in `~/Android/Sdk/platform-tools`. The `-r` option updates the app and keeps its menu,
+photos, settings and widgets. Run the same last command after every new build.
+
+### First use
 
 1. Ask Claude for the week's menu (see *Getting Claude to produce the menu*).
 2. In the Claude app, tap the `menu.json` file, then *Share*, then *À Table !*. Check the summary
@@ -192,7 +223,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
    *Next meal (small)*.
 
 On ColorOS and OxygenOS, if a widget is late by more than a few minutes, open the app's battery
-settings and allow background activity. The app never asks for this itself.
+settings and allow background activity. The app never asks for this itself. If the launcher keeps
+showing an old icon after an update, restart the phone.
 
 ## Development
 
