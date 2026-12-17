@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Accueil</string>
+    <string name="tab_menus">Menus</string>
+    <string name="label_today_breakfast">Ce matin</string>
+    <string name="label_today_lunch">Ce midi</string>
+    <string name="label_today_dinner">Ce soir</string>
+    <string name="label_tomorrow_breakfast">Demain matin</string>
+    <string name="label_tomorrow_lunch">Demain midi</string>
+    <string name="label_tomorrow_dinner">Demain soir</string>
+    <string name="label_later_breakfast">%1$s matin</string>
+    <string name="label_later_lunch">%1$s midi</string>
+    <string name="label_later_dinner">%1$s soir</string>
+    <string name="slot_breakfast">Matin</string>
+    <string name="slot_lunch">Midi</string>
+    <string name="slot_dinner">Soir</string>
+    <string name="details_servings">%1$d pers.</string>
+    <string name="nothing_planned">Rien de prévu</string>
+    <string name="home_no_menu_title">Pas encore de menu</string>
+    <string name="home_no_menu_body">Dans l\'app Claude, touche le fichier menu.json, puis Partager, puis À Table !.</string>
+    <string name="home_finished_title">Menus terminés</string>
+    <string name="home_finished_body">Importe les menus de la semaine suivante pour voir le prochain repas.</string>
+    <string name="home_today">Aujourd\'hui</string>
+    <string name="action_open_menus">Autres façons d\'importer</string>
+    <string name="menus_active_title">Menu actif</string>
+    <string name="menus_imported_on">Importé le %1$s</string>
+    <string name="menus_none">Aucun menu sur ce téléphone.</string>
+    <string name="menus_import_title">Importer un menu</string>
+    <string name="menus_share_hint">Le plus simple : dans l\'app Claude, touche le fichier menu.json, puis Partager, puis À Table !.</string>
+    <string name="action_paste">Coller le menu</string>
+    <string name="action_pick_file">Choisir un fichier</string>
+    <string name="action_delete_menu">Supprimer ce menu</string>
+    <string name="delete_confirm_title">Supprimer ce menu ?</string>
+    <string name="delete_confirm_body">L\'application et les widgets n\'auront plus rien à afficher tant que tu n\'en importes pas un autre.</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="review_title">Vérifier les menus</string>
+    <string name="review_reading">Lecture du menu…</string>
+    <string name="review_shopping_yes">Liste de courses incluse</string>
+    <string name="review_shopping_no">Pas de liste de courses</string>
+    <string name="review_empty_title">Rien de prévu pour</string>
+    <string name="review_empty_slot">%1$s, %2$s</string>
+    <string name="review_warnings_title">À savoir</string>
+    <string name="action_use_menu">Utiliser ces menus</string>
+    <string name="review_keep_note">Les menus actuels restent en place tant que tu n\'as pas validé.</string>
+    <string name="error_title">Ce menu ne peut pas être importé</string>
+    <string name="error_not_a_menu">Ce n\'est pas un fichier menu.json. Demande le fichier menu.json à Claude et partage celui-là.</string>
+    <string name="error_too_large">Ce fichier est trop volumineux pour être un menu (plus de 1 Mo).</string>
+    <string name="error_unsupported_version">Ce menu utilise un format que cette version de l\'application ne connaît pas.</string>
+    <string name="error_missing_period">Le menu n\'indique pas les dates qu\'il couvre (periodStart et periodEnd).</string>
+    <string name="error_reversed_period">Le menu se termine avant de commencer.</string>
+    <string name="error_period_too_long">Le menu couvre plus d\'un an.</string>
+    <string name="error_invalid_date">« %1$s » n\'est pas une date valide.</string>
+    <string name="error_duplicate_day">%1$s apparaît deux fois dans le menu.</string>
+    <string name="error_day_outside">%1$s est en dehors de la période du menu.</string>
+    <string name="error_no_days">Le menu ne contient aucun jour.</string>
+    <string name="error_empty">Il n\'y a rien à importer : le contenu est vide.</string>
+    <string name="error_unreadable">Ce fichier ne peut pas être lu.</string>
+    <string name="error_save_failed">Le menu n\'a pas pu être enregistré sur le téléphone. Le menu précédent est toujours en place.</string>
+    <string name="warning_missing_day">%1$s manque dans le menu.</string>
+    <string name="warning_meal_without_title">%1$s, %2$s : un repas sans nom a été ignoré.</string>
+    <string name="warning_unknown_recipe">%1$s, %2$s : la recette « %3$s » est introuvable.</string>
+    <plurals name="review_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="many">%d jours</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+    <plurals name="review_meals">
+        <item quantity="one">%d repas prévu</item>
+        <item quantity="many">%d repas prévus</item>
+        <item quantity="other">%d repas prévus</item>
+    </plurals>
+    <plurals name="review_recipes">
+        <item quantity="one">%d recette</item>
+        <item quantity="many">%d recettes</item>
+        <item quantity="other">%d recettes</item>
+    </plurals>
+
+    <!-- Widgets -->
+    <string name="widget_large_name">Prochain repas (grand)</string>
+    <string name="widget_small_name">Prochain repas (petit)</string>
+    <string name="widget_large_description">Le prochain repas, sa date et une image.</string>
+    <string name="widget_small_description">Le prochain repas, dans un petit carré.</string>
+    <string name="widget_no_menu">Aucun menu</string>
+    <string name="widget_finished">Menus terminés</string>
+    <string name="widget_import_large">Importe les menus de la semaine</string>
+    <string name="widget_import_small">Importe un menu</string>
+
+    <!-- Week, meal and shopping list -->
+    <string name="tab_week">Semaine</string>
+    <string name="week_no_menu">Pas encore de menu. Importes-en un depuis l\'onglet Menus.</string>
+    <string name="has_recipe">Recette</string>
+    <string name="action_back">Retour</string>
+    <string name="recipe_ingredients">Ingrédients</string>
+    <string name="recipe_steps">Étapes</string>
+    <string name="recipe_notes">À savoir</string>
+    <string name="recipe_step">Étape %1$d</string>
+    <string name="recipe_step_titled">%1$d. %2$s</string>
+    <string name="shopping_title">Liste de courses</string>
+
+    <!-- Settings -->
+    <string name="tab_settings">Réglages</string>
+    <string name="settings_times_title">Heures des repas</string>
+    <string name="settings_times_hint">Le petit-déjeuner s\'affiche à partir de minuit.</string>
+    <string name="settings_lunch">Déjeuner à partir de %1$s</string>
+    <string name="settings_dinner">Dîner à partir de %1$s</string>
+    <string name="settings_error_order">Le déjeuner doit commencer avant le dîner.</string>
+    <string name="action_change">Modifier</string>
+    <string name="action_ok">OK</string>
+    <string name="settings_appearance_title">Apparence</string>
+    <string name="settings_accent_hint">Les widgets suivent cette couleur tant que vous ne leur en donnez pas une.</string>
+    <string name="accent_red">Rouge</string>
+    <string name="accent_mauve">Mauve</string>
+    <string name="accent_peach">Pêche</string>
+    <string name="settings_widgets_title">Widgets</string>
+    <string name="format_large">Grand (4 × 2)</string>
+    <string name="format_small">Petit (2 × 2)</string>
+    <string name="color_accent">Couleur d\'accent</string>
+    <string name="color_background">Couleur du fond</string>
+    <string name="color_text">Couleur du texte</string>
+    <string name="settings_hex_label">Code couleur</string>
+    <string name="settings_hex_error">Six chiffres ou lettres de A à F, par exemple #F38BA8.</string>
+    <string name="settings_opacity">Opacité du fond : %1$d %%</string>
+    <string name="settings_show_image">Afficher l\'image</string>
+    <string name="settings_low_contrast">Le texte risque d\'être peu lisible sur ce fond.</string>
+    <string name="preview_sample_title">Fondue savoyarde</string>
+
+    <!-- Personal photos -->
+    <string name="photos_title">Photos personnelles</string>
+    <string name="photos_hint">Donne à un plat ta propre photo : elle remplace l\'illustration dans l\'app et sur les widgets, et reste pour les prochains menus qui ont le même plat. Les photos restent sur ce téléphone.</string>
+    <string name="action_manage_photos">Choisir des photos</string>
+    <string name="action_add_photo">Ajouter une photo</string>
+    <string name="action_change_photo">Changer la photo</string>
+    <string name="action_remove_photo">Retirer</string>
+    <string name="action_remove_all_photos">Retirer toutes les photos</string>
+    <string name="photos_remove_all_title">Retirer toutes les photos ?</string>
+    <string name="photos_remove_all_body">Chaque plat retrouve son illustration. Les images de ta galerie ne sont pas touchées.</string>
+    <string name="photo_failed">Cette image n\'a pas pu être utilisée.</string>
+    <plurals name="photos_count">
+        <item quantity="one">%d photo personnelle</item>
+        <item quantity="many">%d photos personnelles</item>
+        <item quantity="other">%d photos personnelles</item>
+    </plurals>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/illustrations/sandwich.svg by scripts/svg_to_vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <path android:pathData="M28,214a92,12 0 1,0 184,0a92,12 0 1,0 -184,0z" android:fillColor="#FF2A2A30" />
+    <path android:pathData="M26 162L100 198L214 164L214 180L100 214L26 178Z" android:fillColor="#FFD98A3D" />
+    <path android:pathData="M34 160L100 192L206 160" android:strokeColor="#FF8CC76A" android:strokeWidth="11" android:strokeLineCap="round" />
+    <path android:pathData="M34 152L100 184L206 152" android:strokeColor="#FFFF9E90" android:strokeWidth="9" android:strokeLineCap="round" />
+    <path android:pathData="M34 144L100 176L206 144" android:strokeColor="#FFFFC53D" android:strokeWidth="8" android:strokeLineCap="round" />
+    <path android:pathData="M34 138L100 170L206 138" android:strokeColor="#FFE5383B" android:strokeWidth="7" android:strokeLineCap="round" />
+    <path android:pathData="M150 148L176 140L166 166Z" android:fillColor="#FFFFC53D" />
+    <path android:pathData="M26 116L100 152L214 118L214 136L100 170L26 134Z" android:fillColor="#FFD98A3D" />
+    <path android:pathData="M214 118L214 136L100 170L100 152Z" android:fillColor="#FFC0732B" />
+    <path android:pathData="M26 116L140 82L214 118L100 152Z" android:fillColor="#FFF6DDB0" />
+    <path android:pathData="M48 117L138 92L192 118L102 142Z" android:fillColor="#FFFBEBCB" />
+    <path android:pathData="M64 116L130 98" android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "title": "Semaine d'exemple",
+  "periodStart": "2026-12-17",
+  "periodEnd": "2026-12-23",
+  "days": [
+    {
+      "date": "2026-12-17",
+      "lunch": { "title": "Salade composée", "family": "salad" },
+      "dinner": { "title": "Croque-monsieur béchamel", "family": "sandwich" }
+    },
+    {
+      "date": "2026-12-18",
+      "breakfast": { "title": "Tartines et fruits", "family": "breakfast" },
+      "lunch": { "title": "Omelette + salade", "family": "eggs" },
+      "dinner": { "title": "One-pot pasta bolognaise", "family": "pasta" }
+    },
+    {
+      "date": "2026-12-19",
+      "breakfast": { "title": "Tartines et fruits", "family": "breakfast" },
+      "lunch": { "title": "Steak haché + frites", "family": "meat" },
+      "dinner": { "title": "Fondue savoyarde", "family": "fondue", "recipeId": "fondue" }
+    },
+    {
+      "date": "2026-12-20",
+      "breakfast": { "title": "Tartines et fruits", "family": "breakfast" },
+      "lunch": { "title": "Soupe + tartines de chèvre", "family": "soup" },
+      "dinner": { "title": "Poulet rôti + légumes", "family": "poultry", "recipeId": "poulet-roti" }
+    },
+    {
+      "date": "2026-12-21",
+      "breakfast": { "title": "Tartines et fruits", "family": "breakfast" },
+      "lunch": { "title": "Restes de poulet + salade", "family": "leftovers" },
+      "dinner": { "title": "Galettes de sarrasin complètes", "family": "crepes" }
+    },
+    {
+      "date": "2026-12-22",
+      "breakfast": { "title": "Tartines et fruits", "family": "breakfast" },
+      "lunch": { "title": "Omelette + salade", "family": "eggs" },
+      "dinner": { "title": "Gratin de pommes de terre", "family": "gratin" }
+    },
+    {
+      "date": "2026-12-23",
+      "breakfast": { "title": "Tartines et fruits", "family": "breakfast" },
+      "lunch": { "title": "Soupe de légumes", "family": "soup" }
+    }
+  ],
+  "recipes": [
+    {
+      "id": "fondue",
+      "title": "Fondue savoyarde",
+      "servings": 3,
+      "prepMinutes": 20,
+      "ingredients": [
+        { "title": "Fromages", "items": ["200 g de comté", "200 g de beaufort", "200 g d'emmental"] },
+        { "title": "Base", "items": ["20 cl de vin blanc sec", "1 gousse d'ail", "1 c. à c. de fécule de maïs", "Poivre, muscade"] },
+        { "title": "Accompagnement", "items": ["2 baguettes de la veille", "Salade verte"] }
+      ],
+      "steps": [
+        { "title": "Étape 1 — Préparer (10 min)", "items": ["Frotter le caquelon avec l'ail", "Râper les fromages", "Couper le pain en cubes avec de la croûte"] },
+        { "title": "Étape 2 — Fondre (10 min)", "items": ["Chauffer le vin à feu moyen", "Ajouter le fromage en plusieurs fois en remuant", "Lier avec la fécule délayée, poivrer"] }
+      ],
+      "notes": [
+        { "title": "Si la fondue est trop épaisse", "items": ["Ajouter un trait de vin blanc chaud et remuer"] }
+      ]
+    },
+    {
+      "id": "poulet-roti",
+      "title": "Poulet rôti + légumes",
+      "servings": 3,
+      "prepMinutes": 90,
+      "ingredients": [
+        { "items": ["1 poulet de 1,5 kg", "1 citron", "4 gousses d'ail", "300 g de pommes de terre", "Huile d'olive, sel, poivre"] }
+      ],
+      "steps": [
+        { "items": ["Préchauffer le four à 200 °C", "Garnir le poulet avec le citron et l'ail", "Cuire 20 min à 200 °C puis 50 min à 180 °C en arrosant", "Laisser reposer 10 min avant de découper"] }
+      ],
+      "notes": []
+    }
+  ],
+  "shoppingList": [
+    { "category": "Crèmerie", "items": ["200 g de comté", "200 g de beaufort", "200 g d'emmental", "12 œufs"] },
+    { "category": "Boucherie", "items": ["1 poulet de 1,5 kg", "4 steaks hachés"] }
+  ]
+}

@@ -49,8 +49,8 @@ def main() -> int:
             if "recipeId" in meal and meal["recipeId"] not in recipe_ids:
                 errors.append(f"{where}: unknown recipeId {meal['recipeId']!r}")
 
-    if len(families) != 25:
-        errors.append(f"expected 25 documented families, found {len(families)}")
+    if len(families) != 31:
+        errors.append(f"expected 31 documented families, found {len(families)}")
 
     for error in errors:
         print(f"error: {error}", file=sys.stderr)

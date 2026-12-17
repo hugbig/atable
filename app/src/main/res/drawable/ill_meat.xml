@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/illustrations/meat.svg by scripts/svg_to_vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <path android:pathData="M16,160a104,48 0 1,0 208,0a104,48 0 1,0 -208,0z" android:fillColor="#FFC4C4CE" />
+    <path android:pathData="M16,152a104,48 0 1,0 208,0a104,48 0 1,0 -208,0z" android:fillColor="#FFF4F4F7" />
+    <path android:pathData="M42,152a78,34 0 1,0 156,0a78,34 0 1,0 -156,0z" android:fillColor="#FFE3E3EA" />
+    <path android:pathData="M56 146C52 120 80 104 114 106C140 108 152 116 172 118C194 120 196 148 178 158C156 172 120 170 94 170C72 170 58 162 56 146Z" android:fillColor="#FF8A3E1F" />
+    <path android:pathData="M56 140C52 114 80 98 114 100C140 102 152 110 172 112C194 114 196 142 178 152C156 166 120 164 94 164C72 164 58 156 56 140Z" android:fillColor="#FFB05A32" />
+    <path android:pathData="M64 130C70 112 92 104 114 106" android:strokeColor="#FFF4D9B8" android:strokeWidth="7" android:strokeLineCap="round" />
+    <path android:pathData="M92 122L112 152" android:strokeColor="#FF6E3018" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M118 118L138 152" android:strokeColor="#FF6E3018" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M146 122L164 148" android:strokeColor="#FF6E3018" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M118 120l26-6 8 12-26 7z" android:fillColor="#FFFFE08A" />
+    <path android:pathData="M118 120l26-6 3 5-26 6z" android:fillColor="#FFFFF3C4" />
+    <path android:pathData="M68,176a6,4 0 1,0 12,0a6,4 0 1,0 -12,0z" android:fillColor="#FF8CC76A" />
+    <path android:pathData="M80,182a6,4 0 1,0 12,0a6,4 0 1,0 -12,0z" android:fillColor="#FF6FAE4E" />
+    <path android:pathData="M164,174a6,4 0 1,0 12,0a6,4 0 1,0 -12,0z" android:fillColor="#FF8CC76A" />
+</vector>

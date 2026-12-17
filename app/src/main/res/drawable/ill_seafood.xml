@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/illustrations/seafood.svg by scripts/svg_to_vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <path android:pathData="M16,164a104,48 0 1,0 208,0a104,48 0 1,0 -208,0z" android:fillColor="#FFC4C4CE" />
+    <path android:pathData="M16,156a104,48 0 1,0 208,0a104,48 0 1,0 -208,0z" android:fillColor="#FFF4F4F7" />
+    <path android:pathData="M42,156a78,34 0 1,0 156,0a78,34 0 1,0 -156,0z" android:fillColor="#FFE3E3EA" />
+    <path android:pathData="M70 170C58 126 106 104 142 124" android:strokeColor="#FFFF8A7A" android:strokeWidth="24" android:strokeLineCap="round" />
+    <path android:pathData="M64 146l20 4" android:strokeColor="#FFE5604F" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M72 128l16 10" android:strokeColor="#FFE5604F" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M90 116l10 14" android:strokeColor="#FFE5604F" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M112 112l4 16" android:strokeColor="#FFE5604F" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M62 168L46 190L70 196L84 178Z" android:fillColor="#FFE5604F" />
+    <path android:pathData="M139,122a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" android:fillColor="#FF1C1C20" />
+    <path android:pathData="M150 120C166 106 180 104 194 108" android:strokeColor="#FFE5604F" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M150 126C168 122 182 126 192 134" android:strokeColor="#FFE5604F" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M176 142C192 172 156 192 122 176" android:strokeColor="#FFFF9E90" android:strokeWidth="20" android:strokeLineCap="round" />
+    <path android:pathData="M178 158l-16 4" android:strokeColor="#FFE5604F" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M168 174l-10-10" android:strokeColor="#FFE5604F" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M150 182l-4-14" android:strokeColor="#FFE5604F" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M126 166L104 168L112 190L130 186Z" android:fillColor="#FFE5604F" />
+    <path android:pathData="M36 138C40 118 60 110 78 118L62 150Z" android:fillColor="#FFFFE066" />
+    <path android:pathData="M44 136C48 124 60 120 70 124L60 142Z" android:fillColor="#FFFFF3C4" />
+</vector>

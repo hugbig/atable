@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/illustrations/rice.svg by scripts/svg_to_vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <path android:pathData="M70,210a50,10 0 1,0 100,0a50,10 0 1,0 -100,0z" android:fillColor="#FF4E3690" />
+    <path android:pathData="M34 122C34 168 68 208 120 208C172 208 206 168 206 122Z" android:fillColor="#FF8E6BD9" />
+    <path android:pathData="M206 122C206 168 172 208 120 208C158 198 184 166 188 122Z" android:fillColor="#FF7453BF" />
+    <path android:pathData="M48 138c4 20 14 36 30 48" android:strokeColor="#FFC3ADF5" android:strokeWidth="7" android:strokeLineCap="round" />
+    <path android:pathData="M34,122a86,30 0 1,0 172,0a86,30 0 1,0 -172,0z" android:fillColor="#FFA98BEB" />
+    <path android:pathData="M45,124a75,23 0 1,0 150,0a75,23 0 1,0 -150,0z" android:fillColor="#FF7453BF" />
+    <path android:pathData="M52 126C52 98 84 80 120 80C156 80 188 98 188 126C186 140 156 146 120 146C84 146 54 140 52 126Z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M80 112l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M100 98l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M124 92l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M146 102l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M164 118l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M112 118l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M136 124l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M92 130l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M120 134l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M152 134l7-3" android:strokeColor="#FFCFCFD8" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M150 104L212 30" android:strokeColor="#FFF0A44B" android:strokeWidth="6" android:strokeLineCap="round" />
+    <path android:pathData="M166 110L228 44" android:strokeColor="#FFF0A44B" android:strokeWidth="6" android:strokeLineCap="round" />
+</vector>
