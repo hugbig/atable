@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/hugbig/atable/actions/workflows/tests.yml"><img src="https://github.com/hugbig/atable/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84" alt="Android 8.0+">
+  <img src="https://img.shields.io/badge/Android-9%2B-3DDC84" alt="Android 9+">
   <img src="https://img.shields.io/badge/languages-English%20%7C%20Fran%C3%A7ais-FF4545" alt="Languages: English, Français">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/hugbig/atable" alt="License: MIT"></a>
 </p>
@@ -123,7 +123,7 @@ The code has four parts: `domain` (the rule that picks the meal to show, with no
 and tested on the build machine), `data` (reading and storage), `ui` (screens) and `widget`.
 
 - Application ID: `fr.atable.menus`
-- Minimum Android version: 8.0 (API 26)
+- Minimum Android version: 9 (API 28)
 - Test device: OnePlus 12 (CPH2581) on Android 17, ColorOS 17
 
 ## Privacy

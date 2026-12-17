@@ -111,6 +111,14 @@ internal fun isNestedTooDeep(json: String): Boolean {
 fun parseMenu(text: String): ParseResult {
     if (text.toByteArray(Charsets.UTF_8).size > MAX_IMPORT_BYTES) return ParseResult.Failure(ImportError.TooLarge)
     val candidate = extractJson(text) ?: return ParseResult.Failure(ImportError.NotAMenu)
+    return parseMenuJson(candidate)
+}
+
+/**
+ * Reads [candidate] as a menu, taking it as JSON from its first character to its last: nothing is
+ * searched around it, so a text that holds a code fence is not mistaken for the end of a message.
+ */
+internal fun parseMenuJson(candidate: String): ParseResult {
     if (isNestedTooDeep(candidate)) return ParseResult.Failure(ImportError.NotAMenu)
     val dto = try {
         json.decodeFromString<MenuDto>(candidate)

@@ -27,10 +27,11 @@ class MenuStore(private val dir: File) {
         if (!file.isFile || file.length() > MAX_FILE_BYTES) return null
         return try {
             val text = file.readText()
-            // The same checks as an import: a damaged file must not crash the app at startup.
-            val root = Json.parseToJsonElement(extractJson(text)?.takeUnless(::isNestedTooDeep) ?: return null).jsonObject
+            // The same checks as an import: a damaged file must not crash the app at startup. The
+            // file is our own bare JSON, so it is not searched for the fences of a chat message.
+            val root = Json.parseToJsonElement(text.takeUnless(::isNestedTooDeep) ?: return null).jsonObject
             val importedAt = Instant.parse(root.getValue(KEY_IMPORTED_AT).jsonPrimitive.content)
-            val parsed = parseMenu(root.getValue(KEY_MENU).jsonObject.toString()) as? ParseResult.Success ?: return null
+            val parsed = parseMenuJson(root.getValue(KEY_MENU).jsonObject.toString()) as? ParseResult.Success ?: return null
             StoredMenu(parsed.menu, importedAt)
         } catch (_: Exception) {
             null

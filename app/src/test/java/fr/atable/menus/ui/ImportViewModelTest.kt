@@ -209,4 +209,44 @@ class ImportViewModelTest {
         assertEquals("C", (viewModel.state.value as ImportState.Review).menu.title)
         assertEquals(0, changes)
     }
+
+    @Test
+    fun `a second tap while the menu is being saved saves it only once`() {
+        val slow = StandardTestDispatcher(dispatcher.scheduler)
+        val slowViewModel = ImportViewModel(repository, slow)
+        slowViewModel.receiveText(textB)
+        slow.scheduler.advanceUntilIdle()
+        val shown = slowViewModel.state.value as ImportState.Review
+        slowViewModel.confirm(shown)
+        slowViewModel.confirm(shown)
+        slow.scheduler.advanceUntilIdle()
+        assertEquals(ImportState.Idle, slowViewModel.state.value)
+        assertEquals("B", activeTitle())
+        assertEquals(1, changes)
+    }
+
+    @Test
+    fun `the review leaves the screen while the menu is being saved`() {
+        val slow = StandardTestDispatcher(dispatcher.scheduler)
+        val slowViewModel = ImportViewModel(repository, slow)
+        slowViewModel.receiveText(textB)
+        slow.scheduler.advanceUntilIdle()
+        slowViewModel.confirm(slowViewModel.state.value as ImportState.Review)
+        assertEquals(ImportState.Reading, slowViewModel.state.value)
+    }
+
+    @Test
+    fun `a save that ends after Cancel does not report over the closed screen`() {
+        folder.root.setWritable(false)
+        assumeTrue(!folder.root.canWrite())
+        val slow = StandardTestDispatcher(dispatcher.scheduler)
+        val slowViewModel = ImportViewModel(repository, slow)
+        slowViewModel.receiveText(textB)
+        slow.scheduler.advanceUntilIdle()
+        slowViewModel.confirm(slowViewModel.state.value as ImportState.Review)
+        slowViewModel.cancel()
+        slow.scheduler.advanceUntilIdle()
+        folder.root.setWritable(true)
+        assertEquals(ImportState.Idle, slowViewModel.state.value)
+    }
 }

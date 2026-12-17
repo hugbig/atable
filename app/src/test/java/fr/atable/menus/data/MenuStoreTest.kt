@@ -29,6 +29,13 @@ class MenuStoreTest {
     }
 
     @Test
+    fun `a saved menu whose texts hold code fences is read back`() {
+        val fenced = menu.copy(title = "```un``` puis ```deux```")
+        store().save(fenced, importedAt)
+        assertEquals(StoredMenu(fenced, importedAt), store().load())
+    }
+
+    @Test
     fun `nothing is loaded when nothing was saved`() {
         assertNull(store().load())
     }

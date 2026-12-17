@@ -9,6 +9,8 @@ import android.widget.RemoteViews
 import fr.atable.menus.R
 import fr.atable.menus.domain.MealDetails
 import fr.atable.menus.domain.RelativeLabel
+import fr.atable.menus.domain.SECONDARY_TEXT_ALPHA
+import fr.atable.menus.domain.SMALL_IMAGE_ALPHA
 import fr.atable.menus.domain.WidgetFormat
 import fr.atable.menus.domain.WidgetStyle
 import fr.atable.menus.ui.LaunchTarget
@@ -22,12 +24,6 @@ import java.time.LocalDate
 
 private const val OPAQUE = 255
 private const val PERCENT = 100
-
-/** Opacity of the secondary lines, so that the dish name stands out. */
-private const val SECONDARY_TEXT_ALPHA = 0xB3
-
-/** Opacity of the image when it lies under the text of the small widget. */
-private const val SMALL_IMAGE_ALPHA = 89
 
 /** The widget sentences, from the translated resources of [context]. */
 class ResourceWidgetTexts(private val context: Context) : WidgetTexts {

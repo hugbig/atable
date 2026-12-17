@@ -2,10 +2,8 @@ package fr.atable.menus.data
 
 import android.content.ContentResolver
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
-import android.os.Build
 import androidx.core.graphics.scale
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -22,7 +20,7 @@ private const val JPEG_QUALITY = 85
  */
 fun squareJpeg(resolver: ContentResolver, uri: Uri): ByteArray? {
     val decoded = try {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) decodeModern(resolver, uri) else decodeLegacy(resolver, uri)
+        decode(resolver, uri)
     } catch (_: IOException) {
         null
     } catch (_: RuntimeException) {
@@ -46,17 +44,8 @@ internal fun sampleSize(width: Int, height: Int): Int {
 }
 
 /** Follows the orientation recorded by the camera. */
-@androidx.annotation.RequiresApi(Build.VERSION_CODES.P)
-private fun decodeModern(resolver: ContentResolver, uri: Uri): Bitmap =
+private fun decode(resolver: ContentResolver, uri: Uri): Bitmap =
     ImageDecoder.decodeBitmap(ImageDecoder.createSource(resolver, uri)) { decoder, info, _ ->
         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         decoder.setTargetSampleSize(sampleSize(info.size.width, info.size.height))
     }
-
-private fun decodeLegacy(resolver: ContentResolver, uri: Uri): Bitmap? {
-    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-    val options = BitmapFactory.Options().apply { inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight) }
-    return resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
-}

@@ -36,6 +36,8 @@ sealed interface ImportFailure {
 
 sealed interface ImportState {
     data object Idle : ImportState
+
+    /** A content is being read, or the confirmed menu is being saved: nothing to tap but Cancel. */
     data object Reading : ImportState
 
     /** A valid menu waiting for the user's go-ahead. The active menu is still the previous one. */
@@ -71,8 +73,8 @@ class ImportViewModel(
     }
 
     /**
-     * Counts the imports started and cancelled. A blocking read cannot be interrupted, so a read
-     * publishes its result only if no other import or Cancel happened meanwhile.
+     * Counts the imports started, confirmed and cancelled. A blocking read or write cannot be
+     * interrupted, so it publishes its result only if no other import or Cancel happened meanwhile.
      */
     private var generation = 0
 
@@ -105,9 +107,11 @@ class ImportViewModel(
     fun confirm(shown: ImportState.Review) {
         val review = _state.value as? ImportState.Review ?: return
         if (review !== shown) return
-        generation++
+        val mine = ++generation
+        // Leaving the review first: a second tap finds nothing to confirm.
+        _state.value = ImportState.Reading
         viewModelScope.launch {
-            _state.value = withContext(io) {
+            val result = withContext(io) {
                 try {
                     repository.replace(review.menu)
                     ImportState.Idle
@@ -115,6 +119,7 @@ class ImportViewModel(
                     ImportState.Error(ImportFailure.SaveFailed)
                 }
             }
+            if (mine == generation) _state.value = result
         }
     }
 

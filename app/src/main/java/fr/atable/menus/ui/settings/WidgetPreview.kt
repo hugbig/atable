@@ -39,12 +39,17 @@ import fr.atable.menus.ui.PhotoOrIllustration
 import fr.atable.menus.widget.ResourceWidgetTexts
 import fr.atable.menus.widget.widgetContent
 import java.time.LocalDateTime
+import fr.atable.menus.domain.SECONDARY_TEXT_ALPHA
+import fr.atable.menus.domain.SMALL_IMAGE_ALPHA
 import fr.atable.menus.domain.WidgetStyle
 import fr.atable.menus.widget.WidgetContent
 
 private const val PERCENT = 100f
-private const val SECONDARY_ALPHA = 0.7f
-private const val SMALL_IMAGE_ALPHA = 0.35f
+private const val OPAQUE = 255f
+
+/** The same opacities as the real widget, as the fractions that Compose expects. */
+private const val SECONDARY_ALPHA = SECONDARY_TEXT_ALPHA / OPAQUE
+private const val SMALL_IMAGE_FRACTION = SMALL_IMAGE_ALPHA / OPAQUE
 
 /** Stands in for a wallpaper, so that the opacity of the background can be judged. */
 private val Wallpaper = Brush.linearGradient(listOf(Color(0xFF2B5876), Color(0xFF4E4376), Color(0xFFB06AB3)))
@@ -70,7 +75,7 @@ fun WidgetPreview(format: WidgetFormat, content: WidgetContent, style: WidgetSty
         }
         Box(frame.clip(RoundedCornerShape(22.dp)).background(background)) {
             if (format == WidgetFormat.SMALL && content.imageRes != null) {
-                PhotoOrIllustration(content.photo, content.imageRes, Modifier.fillMaxSize(), SMALL_IMAGE_ALPHA)
+                PhotoOrIllustration(content.photo, content.imageRes, Modifier.fillMaxSize(), SMALL_IMAGE_FRACTION)
             }
             Row(Modifier.fillMaxSize().padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.weight(1f).fillMaxHeight()) {

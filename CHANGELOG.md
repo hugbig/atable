@@ -51,3 +51,15 @@ All notable changes to this project are documented in this file. The format foll
   gives no family. Drawn for this project (`design/illustrations/`).
 - Six more dish families: `seafood`, `asian`, `tacos_wraps`, `barbecue`, `legumes` and
   `eating_out`, 31 in all.
+
+### Changed
+
+- The minimum Android version is now 9 (API 28), so that every photo follows the orientation
+  recorded by the camera.
+
+### Fixed
+
+- A saved menu whose texts contain code fences is read back instead of being lost at the next
+  start.
+- Confirming an import leaves the review at once: a second tap no longer saves the menu twice, and
+  a save that ends after Cancel no longer reports over the closed screen.
