@@ -6,6 +6,7 @@ package fr.atable.menus.domain
  */
 val FAMILIES: Set<String> = setOf(
     "breakfast", "pasta", "rice", "soup", "salad", "eggs", "gratin", "fondue", "raclette",
-    "poultry", "meat", "fish", "burger", "pizza", "savory_tart", "crepes", "sandwich",
-    "vegetables", "potatoes", "stew", "world", "cold_cuts_cheese", "leftovers", "dessert", "other",
+    "poultry", "meat", "barbecue", "fish", "seafood", "burger", "pizza", "savory_tart", "crepes",
+    "sandwich", "tacos_wraps", "vegetables", "legumes", "potatoes", "stew", "asian", "world",
+    "cold_cuts_cheese", "leftovers", "eating_out", "dessert", "other",
 )

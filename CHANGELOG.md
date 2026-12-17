@@ -47,3 +47,5 @@ All notable changes to this project are documented in this file. The format foll
 - Personal photos: from the Menus tab, give a dish a photo of your own, picked with the system
   photo picker (no permission). It replaces the illustration in the app and on the widgets and is
   kept for later menus that have the same dish.
+- Six more dish families: `seafood`, `asian`, `tacos_wraps`, `barbecue`, `legumes` and
+  `eating_out`, 31 in all.

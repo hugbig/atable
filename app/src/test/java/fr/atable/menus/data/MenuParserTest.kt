@@ -99,7 +99,20 @@ class MenuParserTest {
             val result = success(oneDay(""""date":"2026-12-19","lunch":{"title":"Plat","family":"$family"}"""))
             assertEquals(family, result.menu.days.single().meals[Slot.LUNCH]!!.family)
         }
-        assertEquals(25, FAMILIES.size)
+        assertEquals(31, FAMILIES.size)
+    }
+
+    @Test
+    fun `the app knows exactly the families documented for Claude`() {
+        val format = File("../claude-menus/weekly-menu-atable/menu-json-format.md").readText()
+        val documented = Regex("^\\| `([a-z_]+)` \\|", RegexOption.MULTILINE).findAll(format.substringAfter("## Dish families"))
+            .map { it.groupValues[1] }.toSet()
+        assertEquals(FAMILIES, documented)
+    }
+
+    @Test
+    fun `the families added for seafood, Asian food, tacos, barbecue, pulses and meals out are accepted`() {
+        assertTrue(FAMILIES.containsAll(listOf("seafood", "asian", "tacos_wraps", "barbecue", "legumes", "eating_out")))
     }
 
     @Test

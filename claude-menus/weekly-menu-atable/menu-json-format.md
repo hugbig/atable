@@ -73,18 +73,24 @@ steps, categories) is written in the user's language and shown as is.
 | `raclette` | Raclette |
 | `poultry` | Chicken, turkey, duck |
 | `meat` | Beef, pork, lamb, minced steak |
-| `fish` | Fish and seafood |
+| `barbecue` | Barbecue, grilled meat, skewers, sausages |
+| `fish` | Fish |
+| `seafood` | Mussels, prawns, shellfish |
 | `burger` | Burger |
 | `pizza` | Pizza, flammekueche |
 | `savory_tart` | Quiche, savoury tart, pie |
 | `crepes` | Buckwheat galettes, crêpes, pancakes |
-| `sandwich` | Croque-monsieur, sandwich, wrap |
+| `sandwich` | Croque-monsieur, sandwich, hot dog |
+| `tacos_wraps` | Tacos, fajitas, wraps, kebab |
 | `vegetables` | Vegetable dish, stir-fried or roasted vegetables |
+| `legumes` | Lentils, chickpeas, beans, chili |
 | `potatoes` | Fries on their own, mash, baked potatoes |
 | `stew` | Pot-au-feu, bourguignon, curry, tagine |
-| `world` | Wok, tacos, sushi, couscous |
+| `asian` | Wok, noodles, sushi, spring rolls |
+| `world` | Couscous, paella, other dishes from elsewhere |
 | `cold_cuts_cheese` | Charcuterie board, cheese platter |
 | `leftovers` | Leftovers from an earlier meal |
+| `eating_out` | Restaurant, takeaway, meal at someone else's |
 | `dessert` | A meal centred on a dessert or a snack |
 | `other` | Anything that fits no family |
 
