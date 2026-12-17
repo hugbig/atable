@@ -9,4 +9,6 @@ All notable changes to this project are documented in this file. The format foll
 ### Added
 
 - Project documentation, the `menu.json` format and the Claude skill that produces it
-  (`claude-menus/`). The Android app itself is not written yet.
+  (`claude-menus/`).
+- Android project skeleton: an empty app in English and French that builds, with no network
+  permission and cloud backup turned off.

@@ -12,9 +12,8 @@ with Claude. Everything stays on the phone. There is no account, no server and n
 permission.
 
 > **Project status (December 2026).** The design and the build plan are done, and the `menu.json`
-> format and the Claude skill are ready to try. The Android app itself is not written yet: this
-> README describes what version 1 will do. The *Build* and *Install* sections will be filled in with
-> the commands that are actually used.
+> format and the Claude skill are ready to try. The Android project builds, but for now
+> it is an empty shell: this README describes what version 1 will do.
 
 *À table !* is what you call out in French when the meal is ready.
 
@@ -72,12 +71,12 @@ shows the meal of the moment, and one tap opens the recipe.
 
 The [claude-menus/](claude-menus/) folder holds everything Claude needs.
 
-| File | Purpose |
-|---|---|
-| [weekly-menu-atable/SKILL.md](claude-menus/weekly-menu-atable/SKILL.md) | A Claude skill: plan the week, then produce the document and `menu.json` |
-| [weekly-menu-atable/menu-json-format.md](claude-menus/weekly-menu-atable/menu-json-format.md) | The file format and the list of dish families |
-| [weekly-menu-atable/menu-example.json](claude-menus/weekly-menu-atable/menu-example.json) | A fictional example menu (in French) |
-| [project-instructions.md](claude-menus/project-instructions.md) | A short version to paste into a Claude project, and the prompts to use |
+| File                                                                                         | Purpose                                                                    |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [weekly-menu-atable/SKILL.md](claude-menus/weekly-menu-atable/SKILL.md)                       | A Claude skill: plan the week, then produce the document and `menu.json` |
+| [weekly-menu-atable/menu-json-format.md](claude-menus/weekly-menu-atable/menu-json-format.md) | The file format and the list of dish families                              |
+| [weekly-menu-atable/menu-example.json](claude-menus/weekly-menu-atable/menu-example.json)     | A fictional example menu (in French)                                       |
+| [project-instructions.md](claude-menus/project-instructions.md)                               | A short version to paste into a Claude project, and the prompts to use     |
 
 Two ways to use it:
 
@@ -111,21 +110,21 @@ A meal that is not planned is simply absent. The full reference is in
 
 ## Technical choices
 
-| Topic | Choice | Why |
-|---|---|---|
-| Language | Kotlin, native Android | The only way to get a real, customisable home screen widget |
-| Screens | Jetpack Compose, Material 3 | The current Android standard |
-| Widgets | RemoteViews | Text that fits long dish names, predictable behaviour across launchers |
-| Menu storage | A local JSON file | One active menu, no need for a database |
-| Settings | DataStore | Simple and reliable |
-| Refresh | An inexact alarm at each meal change, plus a periodic refresh as a safety net | No sensitive permission to ask for |
+| Topic        | Choice                                                                        | Why                                                                    |
+| ------------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Language     | Kotlin, native Android                                                        | The only way to get a real, customisable home screen widget            |
+| Screens      | Jetpack Compose, Material 3                                                   | The current Android standard                                           |
+| Widgets      | RemoteViews                                                                   | Text that fits long dish names, predictable behaviour across launchers |
+| Menu storage | A local JSON file                                                             | One active menu, no need for a database                                |
+| Settings     | DataStore                                                                     | Simple and reliable                                                    |
+| Refresh      | An inexact alarm at each meal change, plus a periodic refresh as a safety net | No sensitive permission to ask for                                     |
 
 The code has four parts: `domain` (the rule that picks the meal to show, with no Android dependency
 and tested on the build machine), `data` (reading and storage), `ui` (screens) and `widget`.
 
 - Application ID: `fr.atable.menus`
 - Minimum Android version: 8.0 (API 26)
-- Test device: OnePlus 12 on ColorOS
+- Test device: OnePlus 12 (CPH2581) on Android 17, ColorOS 17
 
 ## Privacy
 
@@ -136,19 +135,52 @@ and tested on the build machine), `data` (reading and storage), `ui` (screens) a
 
 ## Build and install
 
-Coming with the first version. The app builds on Linux or WSL with the Android command-line SDK and
-installs on the phone with `adb`. It is not distributed on Google Play.
+The app builds on Linux or WSL with the Android command-line SDK and installs on the phone with
+`adb`. It is not distributed on Google Play. No Android Studio and no emulator are needed.
+
+### Requirements
+
+- JDK 17 or later.
+- The [Android command-line tools](https://developer.android.com/studio#command-line-tools-only),
+  unpacked in `~/Android/Sdk/cmdline-tools/latest`, then:
+
+  ```sh
+  export ANDROID_HOME="$HOME/Android/Sdk"
+  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-37.2" "build-tools;37.0.0"
+  ```
+
+- Either `ANDROID_HOME` in your environment, or a `local.properties` file at the root of the
+  repository with `sdk.dir=/home/you/Android/Sdk`.
+
+The SDK takes about 650 MB and the Gradle cache about 1.1 GB after the first build.
+
+### Build
+
+```sh
+./gradlew :app:assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+### Install
+
+Turn on *Developer options* and *USB debugging* (or *Wireless debugging*) on the phone, connect it,
+then:
+
+```sh
+adb devices
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
 
 ## Development
 
-The example menu is checked against the documented format, with no dependency:
-
 ```sh
-python3 scripts/check_menu_example.py
+./gradlew :app:lintDebug :app:testDebugUnitTest   # lint and unit tests
+python3 scripts/check_menu_example.py             # the example menu against the documented format
 ```
 
-Once the app exists, lint and unit tests will run with
-`./gradlew :app:lintDebug :app:testDebugUnitTest`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Lint warnings fail the build. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Roadmap
 

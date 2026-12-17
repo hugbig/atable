@@ -57,7 +57,9 @@ jobs:
       - name: Check that the app asks for no network permission
         if: steps.gradle.outputs.present == 'true'
         run: |
-          if grep -R "android.permission.INTERNET" app/build/intermediates/merged_manifests/debug; then
+          manifest=app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml
+          test -f "$manifest"
+          if grep -q "android.permission.INTERNET" "$manifest"; then
             echo "The merged manifest declares INTERNET." >&2
             exit 1
           fi
