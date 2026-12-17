@@ -50,7 +50,7 @@ All notable changes to this project are documented in this file. The format foll
 - An illustration for each of the 31 dish families, and one for each meal slot when the menu
   gives no family. Drawn for this project (`design/illustrations/`).
 - An adaptive launcher icon showing the logo of the app, a cloche on its tray
-  (`design/logo.svg`).
+  (`design/logo.svg`), and a workflow that builds the APK of `main`.
 - Six more dish families: `seafood`, `asian`, `tacos_wraps`, `barbecue`, `legumes` and
   `eating_out`, 31 in all.
 
