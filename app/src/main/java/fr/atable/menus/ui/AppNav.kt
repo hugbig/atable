@@ -35,7 +35,7 @@ fun AppNav(
     stored: StoredMenu?,
     times: SwitchTimes,
     importState: ImportState,
-    onConfirmImport: () -> Unit,
+    onConfirmImport: (ImportState.Review) -> Unit,
     onCancelImport: () -> Unit,
     onPaste: () -> Unit,
     onPickFile: () -> Unit,

@@ -21,6 +21,12 @@ import java.time.temporal.ChronoUnit
 const val MAX_IMPORT_BYTES = 1_048_576
 
 /** Longest period accepted, in days. A menu is a week or two; this only stops absurd files. */
+/** Longest title kept for a menu, a meal, a recipe, a group or a shopping category. */
+const val MAX_TITLE_LENGTH = 200
+
+/** Longest ingredient, step, note or shopping item kept. */
+const val MAX_TEXT_LENGTH = 2000
+
 const val MAX_PERIOD_DAYS = 366
 
 /** Why a content was refused. The UI turns each case into a sentence. */
@@ -122,6 +128,21 @@ fun parseMenu(text: String): ParseResult {
 
 private class Refused(val error: ImportError) : Exception()
 
+/**
+ * Cuts a text that no real menu would contain, so that a hostile file cannot make a screen or a
+ * widget lay out megabytes of text every time it is shown. Never cuts an emoji in two.
+ */
+private fun String.limited(max: Int): String {
+    if (length <= max) return this
+    var end = max - 1
+    if (this[end - 1].isHighSurrogate()) end--
+    return substring(0, end) + "…"
+}
+
+private fun String.asTitle() = trim().limited(MAX_TITLE_LENGTH)
+
+private fun List<String>.asTexts() = map { it.limited(MAX_TEXT_LENGTH) }
+
 private fun date(value: String): LocalDate {
     val parsed = try {
         LocalDate.parse(value)
@@ -152,7 +173,7 @@ private fun validate(dto: MenuDto): ParseResult.Success {
         val meals = buildMap {
             for ((slot, meal) in listOf(Slot.BREAKFAST to day.breakfast, Slot.LUNCH to day.lunch, Slot.DINNER to day.dinner)) {
                 if (meal == null) continue
-                val title = meal.title?.trim().orEmpty()
+                val title = meal.title?.asTitle().orEmpty()
                 if (title.isEmpty()) {
                     warnings += ImportWarning.MealWithoutTitle(dayDate, slot)
                     continue
@@ -173,12 +194,12 @@ private fun validate(dto: MenuDto): ParseResult.Success {
     }
 
     val menu = Menu(
-        title = dto.title?.trim()?.takeIf { it.isNotEmpty() },
+        title = dto.title?.asTitle()?.takeIf { it.isNotEmpty() },
         periodStart = start,
         periodEnd = end,
         days = days,
         recipes = recipes,
-        shoppingList = dto.shoppingList.map { ShoppingCategory(it.category, it.items) },
+        shoppingList = dto.shoppingList.map { ShoppingCategory(it.category.asTitle(), it.items.asTexts()) },
     )
     return ParseResult.Success(menu, warnings.sortedBy { it.sortKey() })
 }
@@ -214,7 +235,7 @@ private data class MealDto(val title: String? = null, val family: String? = null
 
 @Serializable
 private data class GroupDto(val title: String? = null, val items: List<String> = emptyList()) {
-    fun toGroup() = ItemGroup(title?.trim()?.takeIf { it.isNotEmpty() }, items)
+    fun toGroup() = ItemGroup(title?.asTitle()?.takeIf { it.isNotEmpty() }, items.asTexts())
 }
 
 @Serializable
@@ -230,7 +251,7 @@ private data class RecipeDto(
 ) {
     fun toRecipe() = Recipe(
         id = id,
-        title = title,
+        title = title.asTitle(),
         servings = servings?.wholeNumber(),
         prepMinutes = prepMinutes?.wholeNumber(),
         ingredients = ingredients.map { it.toGroup() },

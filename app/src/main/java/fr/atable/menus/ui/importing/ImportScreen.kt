@@ -37,7 +37,7 @@ private const val MAX_LINES = 12
 
 /** Shown instead of the tabs while an import is being read, reviewed or has failed. */
 @Composable
-fun ImportScreen(state: ImportState, onConfirm: () -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) {
+fun ImportScreen(state: ImportState, onConfirm: (ImportState.Review) -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -69,7 +69,7 @@ private fun Title(text: Int) {
 }
 
 @Composable
-private fun Review(state: ImportState.Review, onConfirm: () -> Unit, onCancel: () -> Unit) {
+private fun Review(state: ImportState.Review, onConfirm: (ImportState.Review) -> Unit, onCancel: () -> Unit) {
     val context = LocalContext.current
     val menu = state.menu
     Title(R.string.review_title)
@@ -99,7 +99,7 @@ private fun Review(state: ImportState.Review, onConfirm: () -> Unit, onCancel: (
             if (state.warnings.size > MAX_LINES) Secondary("+ ${state.warnings.size - MAX_LINES}")
         }
     }
-    Button(onClick = onConfirm, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_use_menu)) }
+    Button(onClick = { onConfirm(state) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_use_menu)) }
     OutlinedButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_cancel)) }
     Secondary(stringResource(R.string.review_keep_note))
 }

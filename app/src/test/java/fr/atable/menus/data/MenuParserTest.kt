@@ -281,4 +281,40 @@ class MenuParserTest {
         val published = File("../claude-menus/weekly-menu-atable/menu-example.json").readText()
         assertEquals(published, example)
     }
+
+    @Test
+    fun `an oversized title is shortened instead of being stored whole`() {
+        val long = "Gratin ".repeat(2000)
+        val menu = success(example.replace("Fondue savoyarde", long).replace("Semaine d'exemple", long)).menu
+        val meal = menu.day(day(19))!!.meals.getValue(Slot.DINNER)
+        assertEquals(MAX_TITLE_LENGTH, meal.title.length)
+        assertTrue(meal.title.startsWith("Gratin Gratin"))
+        assertTrue(meal.title.endsWith("…"))
+        assertEquals(MAX_TITLE_LENGTH, menu.title!!.length)
+        assertEquals(MAX_TITLE_LENGTH, menu.recipe("fondue")!!.title.length)
+    }
+
+    @Test
+    fun `shortening never cuts an emoji in two`() {
+        val menu = success(example.replace("Fondue savoyarde", "🧀".repeat(500))).menu
+        val title = menu.day(day(19))!!.meals.getValue(Slot.DINNER).title
+        assertTrue(title.length <= MAX_TITLE_LENGTH)
+        assertTrue(title.dropLast(1).all { it.isSurrogate() })
+        assertEquals(0, title.dropLast(1).length % 2)
+    }
+
+    @Test
+    fun `an oversized ingredient, step or shopping item is shortened`() {
+        val long = "x".repeat(50_000)
+        val menu = success(example.replace("200 g de comté", long).replace("Salade verte", long)).menu
+        val texts = menu.recipes.flatMap { r -> (r.ingredients + r.steps + r.notes).flatMap { it.items } } +
+            menu.shoppingList.flatMap { it.items }
+        assertTrue(texts.any { it.length == MAX_TEXT_LENGTH })
+        assertTrue(texts.all { it.length <= MAX_TEXT_LENGTH })
+    }
+
+    @Test
+    fun `ordinary titles are left alone`() {
+        assertEquals("Fondue savoyarde", success(example).menu.day(day(19))!!.meals.getValue(Slot.DINNER).title)
+    }
 }

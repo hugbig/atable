@@ -11,6 +11,7 @@ import fr.atable.menus.ui.importing.ImportState
 import fr.atable.menus.ui.importing.ImportViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -70,7 +71,7 @@ class ImportViewModelTest {
     @Test
     fun `confirming replaces the active menu once and stamps the import time`() {
         viewModel.receiveText(textB)
-        viewModel.confirm()
+        viewModel.confirm(viewModel.state.value as ImportState.Review)
         assertEquals(ImportState.Idle, viewModel.state.value)
         assertEquals("B", activeTitle())
         assertEquals("B", repository.menu.value!!.menu.title)
@@ -89,7 +90,7 @@ class ImportViewModelTest {
 
     @Test
     fun `confirming with nothing to review does nothing`() {
-        viewModel.confirm()
+        viewModel.confirm(ImportState.Review(menuA, emptyList()))
         assertEquals(ImportState.Idle, viewModel.state.value)
         assertEquals("A", activeTitle())
         assertEquals(0, changes)
@@ -151,7 +152,7 @@ class ImportViewModelTest {
         viewModel.receiveText(textB)
         assumeTrue(folder.root.setWritable(false) && !folder.root.canWrite())
         try {
-            viewModel.confirm()
+            viewModel.confirm(viewModel.state.value as ImportState.Review)
             assertEquals(ImportState.Error(ImportFailure.SaveFailed), viewModel.state.value)
             assertEquals("A", activeTitle())
             assertEquals(0, changes)
@@ -167,5 +168,45 @@ class ImportViewModelTest {
         assertNull(activeTitle())
         assertEquals(1, changes)
         assertTrue(repository.loaded.value)
+    }
+
+    @Test
+    fun `a source that fails in an unexpected way is reported as unreadable`() {
+        for (failure in listOf(IllegalStateException("provider died"), UnsupportedOperationException(), NullPointerException())) {
+            viewModel.receiveStream { throw failure }
+            assertEquals(ImportState.Error(ImportFailure.Unreadable), viewModel.state.value)
+        }
+    }
+
+    @Test
+    fun `a read that ends after Cancel does not bring the review back`() {
+        val slow = StandardTestDispatcher(dispatcher.scheduler)
+        val slowViewModel = ImportViewModel(repository, slow)
+        slowViewModel.receiveText(textB)
+        assertEquals(ImportState.Reading, slowViewModel.state.value)
+        slowViewModel.cancel()
+        slow.scheduler.advanceUntilIdle()
+        assertEquals(ImportState.Idle, slowViewModel.state.value)
+    }
+
+    @Test
+    fun `only the latest of two imports reaches the review`() {
+        val slow = StandardTestDispatcher(dispatcher.scheduler)
+        val slowViewModel = ImportViewModel(repository, slow)
+        slowViewModel.receiveText(textB)
+        slowViewModel.receiveText("hello")
+        slow.scheduler.advanceUntilIdle()
+        assertEquals(ImportState.Error(ImportFailure.Invalid(ImportError.NotAMenu)), slowViewModel.state.value)
+    }
+
+    @Test
+    fun `confirming a review that is no longer on screen saves nothing`() {
+        viewModel.receiveText(textB)
+        val shown = viewModel.state.value as ImportState.Review
+        viewModel.receiveText(example.replace("Semaine d'exemple", "C"))
+        viewModel.confirm(shown)
+        assertEquals("A", activeTitle())
+        assertEquals("C", (viewModel.state.value as ImportState.Review).menu.title)
+        assertEquals(0, changes)
     }
 }

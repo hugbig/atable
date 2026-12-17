@@ -24,3 +24,7 @@ All notable changes to this project are documented in this file. The format foll
   before the current menu is replaced and a precise message when the content is refused.
 - Home and Menus screens, in English and French: the meal of the moment, today's three meals, the
   active menu and its deletion.
+- Import hardening: over-long titles and texts are shortened when a menu is read, a read that
+  ends after Cancel or after another import is ignored, only the menu shown on the review screen
+  can be confirmed, a failing source app is reported as an unreadable file, and a copied link is
+  read with the same size limit as a shared file.

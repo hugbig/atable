@@ -70,28 +70,42 @@ class ImportViewModel(
         }
     }
 
+    /**
+     * Counts the imports started and cancelled. A blocking read cannot be interrupted, so a read
+     * publishes its result only if no other import or Cancel happened meanwhile.
+     */
+    private var generation = 0
+
     /** [content] returns the text to parse, or null when it is over the size limit. */
     private fun read(content: () -> String?) {
+        val mine = ++generation
         _state.value = ImportState.Reading
         viewModelScope.launch {
-            _state.value = withContext(io) {
-                val text = try {
-                    content()
-                } catch (_: IOException) {
-                    return@withContext ImportState.Error(ImportFailure.Unreadable)
-                } catch (_: SecurityException) {
-                    return@withContext ImportState.Error(ImportFailure.Unreadable)
-                } ?: return@withContext ImportState.Error(ImportFailure.Invalid(ImportError.TooLarge))
-                when (val result = parseMenu(text)) {
-                    is ParseResult.Success -> ImportState.Review(result.menu, result.warnings)
-                    is ParseResult.Failure -> ImportState.Error(ImportFailure.Invalid(result.error))
-                }
-            }
+            val result = withContext(io) { parse(content) }
+            if (mine == generation) _state.value = result
         }
     }
 
-    fun confirm() {
+    private fun parse(content: () -> String?): ImportState {
+        val text = try {
+            content()
+        } catch (_: IOException) {
+            return ImportState.Error(ImportFailure.Unreadable)
+        } catch (_: RuntimeException) {
+            // The source is another app: whatever goes wrong on its side is an unreadable file here.
+            return ImportState.Error(ImportFailure.Unreadable)
+        } ?: return ImportState.Error(ImportFailure.Invalid(ImportError.TooLarge))
+        return when (val result = parseMenu(text)) {
+            is ParseResult.Success -> ImportState.Review(result.menu, result.warnings)
+            is ParseResult.Failure -> ImportState.Error(ImportFailure.Invalid(result.error))
+        }
+    }
+
+    /** Saves the menu of [shown], and only if it is still the one waiting: never a menu the user did not see. */
+    fun confirm(shown: ImportState.Review) {
         val review = _state.value as? ImportState.Review ?: return
+        if (review !== shown) return
+        generation++
         viewModelScope.launch {
             _state.value = withContext(io) {
                 try {
@@ -105,6 +119,7 @@ class ImportViewModel(
     }
 
     fun cancel() {
+        generation++
         _state.value = ImportState.Idle
     }
 }

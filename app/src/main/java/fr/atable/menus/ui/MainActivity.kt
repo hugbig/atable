@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
                     importState = importState,
                     onConfirmImport = importViewModel::confirm,
                     onCancelImport = importViewModel::cancel,
-                    onPaste = { importViewModel.receiveText(clipboardText()) },
+                    onPaste = ::paste,
                     onPickFile = { picker.launch(PICKABLE_TYPES) },
                     onDeleteMenu = { app.scope.launch { app.repository.delete() } },
                 )
@@ -86,9 +86,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun clipboardText(): String? {
-        val clip = getSystemService(ClipboardManager::class.java)?.primaryClip ?: return null
-        if (clip.itemCount == 0) return null
-        return clip.getItemAt(0).coerceToText(this)?.toString()
+    /**
+     * Imports what was copied. Only the text itself is read here: a copied link to some content
+     * goes through the same bounded, background reading as a shared file.
+     */
+    private fun paste() {
+        val clip = getSystemService(ClipboardManager::class.java)?.primaryClip
+        val item = if (clip != null && clip.itemCount > 0) clip.getItemAt(0) else null
+        val uri = item?.uri
+        if (item?.text == null && uri != null) importFrom(uri) else importViewModel.receiveText(item?.text?.toString())
     }
 }
