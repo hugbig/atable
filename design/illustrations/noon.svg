@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <ellipse cx="120" cy="104" rx="92" ry="92" fill="#5AA9FF"/>
+  <path d="M120 30L120 46" fill="none" stroke="#FFE08A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 134L120 150" fill="none" stroke="#FFE08A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M60 90L76 90" fill="none" stroke="#FFE08A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M164 90L180 90" fill="none" stroke="#FFE08A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M78 48L89 59" fill="none" stroke="#FFE08A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M162 48L151 59" fill="none" stroke="#FFE08A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M78 132L89 121" fill="none" stroke="#FFE08A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M162 132L151 121" fill="none" stroke="#FFE08A" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="120" cy="90" rx="34" ry="34" fill="#FFC53D"/>
+  <ellipse cx="110" cy="80" rx="11" ry="9" fill="#FFE08A"/>
+  <ellipse cx="64" cy="140" rx="26" ry="12" fill="#FFFFFF"/>
+  <ellipse cx="84" cy="134" rx="20" ry="12" fill="#FFFFFF"/>
+  <ellipse cx="178" cy="62" rx="18" ry="8" fill="#FFFFFF"/>
+  <ellipse cx="120" cy="199" rx="78" ry="26" fill="#C4C4CE"/>
+  <ellipse cx="120" cy="192" rx="78" ry="26" fill="#F4F4F7"/>
+  <ellipse cx="120" cy="192" rx="57.72" ry="18.2" fill="#E3E3EA"/>
+  <path d="M24 226L33 178" fill="none" stroke="#B9B9C2" stroke-width="7" stroke-linecap="round"/>
+  <path d="M28 174L44 177" fill="none" stroke="#B9B9C2" stroke-width="6" stroke-linecap="round"/>
+  <path d="M28 174L31 154" fill="none" stroke="#B9B9C2" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M36 175L39 155" fill="none" stroke="#B9B9C2" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M44 177L47 157" fill="none" stroke="#B9B9C2" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M216 226L207 180" fill="none" stroke="#B9B9C2" stroke-width="7" stroke-linecap="round"/>
+  <path d="M203 182L198 142C212 148 216 168 212 180Z" fill="#D9D9DE"/>
+</svg>

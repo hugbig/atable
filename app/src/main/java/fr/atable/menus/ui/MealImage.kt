@@ -39,6 +39,7 @@ fun PhotoOrIllustration(photo: File?, fallback: Int, modifier: Modifier = Modifi
     if (shown != null) {
         Image(shown, contentDescription = null, contentScale = ContentScale.Crop, alpha = alpha, modifier = modifier)
     } else {
-        Image(painterResource(fallback), contentDescription = null, contentScale = ContentScale.Crop, alpha = alpha, modifier = modifier)
+        // A drawing is shown whole; only a photo is cropped to fill its frame.
+        Image(painterResource(fallback), contentDescription = null, contentScale = ContentScale.Fit, alpha = alpha, modifier = modifier)
     }
 }

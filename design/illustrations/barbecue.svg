@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <path d="M64 176L44 228" fill="none" stroke="#6B6B76" stroke-width="8" stroke-linecap="round"/>
+  <path d="M176 176L196 228" fill="none" stroke="#6B6B76" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 190L120 226" fill="none" stroke="#5A5A66" stroke-width="8" stroke-linecap="round"/>
+  <path d="M28 124C30 168 66 196 120 196C174 196 210 168 212 124Z" fill="#C92A30"/>
+  <path d="M212 124C210 168 174 196 120 196C162 186 190 160 194 124Z" fill="#A51E24"/>
+  <path d="M44 140c6 18 18 30 36 40" fill="none" stroke="#F2767A" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="120" cy="124" rx="92" ry="34" fill="#8A8A96"/>
+  <ellipse cx="120" cy="126" rx="82" ry="28" fill="#26262C"/>
+  <path d="M52 110L188 110" fill="none" stroke="#8A8A96" stroke-width="3" stroke-linecap="round"/>
+  <path d="M40 122L200 122" fill="none" stroke="#8A8A96" stroke-width="3" stroke-linecap="round"/>
+  <path d="M42 134L198 134" fill="none" stroke="#8A8A96" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58 146L182 146" fill="none" stroke="#8A8A96" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 126L108 112" fill="none" stroke="#C9541A" stroke-width="16" stroke-linecap="round"/>
+  <path d="M74 120l4 8" fill="none" stroke="#7E3014" stroke-width="3" stroke-linecap="round"/>
+  <path d="M86 116l4 8" fill="none" stroke="#7E3014" stroke-width="3" stroke-linecap="round"/>
+  <path d="M98 112l4 8" fill="none" stroke="#7E3014" stroke-width="3" stroke-linecap="round"/>
+  <path d="M96 146L206 106" fill="none" stroke="#D9D9DE" stroke-width="4" stroke-linecap="round"/>
+  <rect x="108" y="128" width="20" height="18" rx="4" fill="#B05A32" transform="rotate(-20 118.0 137.0)"/>
+  <rect x="130" y="120" width="18" height="16" rx="4" fill="#FFC53D" transform="rotate(-20 139.0 128.0)"/>
+  <rect x="150" y="112" width="20" height="18" rx="4" fill="#E5383B" transform="rotate(-20 160.0 121.0)"/>
+  <rect x="172" y="104" width="18" height="16" rx="4" fill="#B05A32" transform="rotate(-20 181.0 112.0)"/>
+  <path d="M80 84c-10-12 8-20-2-34" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-opacity=".5"/>
+  <path d="M150 84c-10-12 8-20-2-34" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-opacity=".5"/>
+</svg>

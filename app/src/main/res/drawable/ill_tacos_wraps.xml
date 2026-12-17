@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/illustrations/tacos_wraps.svg by scripts/svg_to_vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <path android:pathData="M34,210a86,12 0 1,0 172,0a86,12 0 1,0 -172,0z" android:fillColor="#FF2A2A30" />
+    <path android:pathData="M36 180C36 110 76 72 120 72C164 72 204 110 204 180Z" android:fillColor="#FFE9A62C" />
+    <path android:pathData="M54 124C74 82 166 82 186 124" android:strokeColor="#FF8CC76A" android:strokeWidth="26" android:strokeLineCap="round" />
+    <path android:pathData="M72,110a12,9 0 1,0 24,0a12,9 0 1,0 -24,0z" android:fillColor="#FFE5383B" />
+    <path android:pathData="M108,98a12,9 0 1,0 24,0a12,9 0 1,0 -24,0z" android:fillColor="#FFE5383B" />
+    <path android:pathData="M144,110a12,9 0 1,0 24,0a12,9 0 1,0 -24,0z" android:fillColor="#FFE5383B" />
+    <path android:pathData="M92,100a10,7 0 1,0 20,0a10,7 0 1,0 -20,0z" android:fillColor="#FF8A4B24" />
+    <path android:pathData="M130,100a10,7 0 1,0 20,0a10,7 0 1,0 -20,0z" android:fillColor="#FF8A4B24" />
+    <path android:pathData="M57,124a9,7 0 1,0 18,0a9,7 0 1,0 -18,0z" android:fillColor="#FF8A4B24" />
+    <path android:pathData="M165,124a9,7 0 1,0 18,0a9,7 0 1,0 -18,0z" android:fillColor="#FF8A4B24" />
+    <path android:pathData="M92 120l10-8" android:strokeColor="#FFFFF3C4" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M130 114l12 4" android:strokeColor="#FFFFF3C4" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M158 126l8-8" android:strokeColor="#FFFFF3C4" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M26 200C26 136 68 104 120 104C172 104 214 136 214 200Z" android:fillColor="#FFFFC53D" />
+    <path android:pathData="M214 200C214 136 172 104 120 104C158 122 186 154 190 200Z" android:fillColor="#FFF0A93A" />
+    <path android:pathData="M44 176c4-26 20-44 44-54" android:strokeColor="#FFFFE08A" android:strokeWidth="7" android:strokeLineCap="round" />
+    <path android:pathData="M77,160a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z" android:fillColor="#FFF0A93A" />
+    <path android:pathData="M107,140a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z" android:fillColor="#FFF0A93A" />
+    <path android:pathData="M127,176a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z" android:fillColor="#FFF0A93A" />
+    <path android:pathData="M93,186a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z" android:fillColor="#FFF0A93A" />
+    <path android:pathData="M147,150a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z" android:fillColor="#FFF0A93A" />
+    <path android:pathData="M61,188a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z" android:fillColor="#FFF0A93A" />
+</vector>

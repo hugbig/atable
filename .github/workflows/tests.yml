@@ -21,6 +21,11 @@ jobs:
       - name: Validate the example menu.json
         run: python3 scripts/check_menu_example.py
 
+      - name: Check that the illustrations match their sources
+        run: |
+          python3 scripts/svg_to_vector.py
+          git diff --exit-code -- app/src/main/res/drawable
+
   android:
     name: Lint, unit tests and debug build
     runs-on: ubuntu-24.04

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <ellipse cx="120" cy="204" rx="104" ry="24" fill="#C4C4CE"/>
+  <ellipse cx="120" cy="198" rx="104" ry="24" fill="#F4F4F7"/>
+  <path d="M44 122L200 138L200 196L44 180Z" fill="#F6DDB0"/>
+  <path d="M44 146L200 162L200 172L44 156Z" fill="#FFFFFF"/>
+  <path d="M44 122L44 180L36 170L36 114Z" fill="#E9C98E"/>
+  <path d="M36 112L156 84L204 132L44 124Z" fill="#FF8FB1"/>
+  <path d="M44 122L200 138L200 148C186 152 182 142 168 144C156 156 146 140 132 140C120 150 110 136 96 136C84 144 76 132 62 132C54 138 48 132 44 132Z" fill="#FF8FB1"/>
+  <path d="M60 112L150 92" fill="none" stroke="#FFB8CE" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="132" cy="104" rx="14" ry="14" fill="#E5383B"/>
+  <ellipse cx="128" cy="100" rx="5" ry="4" fill="#F2767A"/>
+  <path d="M134 92C138 76 148 68 160 66" fill="none" stroke="#8A4B24" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="78" cy="164" rx="6" ry="4" fill="#E5383B"/>
+  <ellipse cx="120" cy="170" rx="6" ry="4" fill="#E5383B"/>
+  <ellipse cx="164" cy="176" rx="6" ry="4" fill="#E5383B"/>
+</svg>

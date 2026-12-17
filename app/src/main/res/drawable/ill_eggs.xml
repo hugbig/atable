@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from design/illustrations/eggs.svg by scripts/svg_to_vector.py. Do not edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <path android:pathData="M176 160L228 204" android:strokeColor="#FF3A3A44" android:strokeWidth="18" android:strokeLineCap="round" />
+    <path android:pathData="M214 192L228 204" android:strokeColor="#FF6B6B76" android:strokeWidth="18" android:strokeLineCap="round" />
+    <path android:pathData="M8,140a96,54 0 1,0 192,0a96,54 0 1,0 -192,0z" android:fillColor="#FF3A3A44" />
+    <path android:pathData="M8,132a96,54 0 1,0 192,0a96,54 0 1,0 -192,0z" android:fillColor="#FF5A5A66" />
+    <path android:pathData="M22,134a82,44 0 1,0 164,0a82,44 0 1,0 -164,0z" android:fillColor="#FF2E2E36" />
+    <path android:pathData="M30 124c8-22 38-36 74-36" android:strokeColor="#FF8A8A96" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:pathData="M46,126a36,22 0 1,0 72,0a36,22 0 1,0 -72,0z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M78,140a20,12 0 1,0 40,0a20,12 0 1,0 -40,0z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M98,144a36,21 0 1,0 72,0a36,21 0 1,0 -72,0z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M132,132a18,11 0 1,0 36,0a18,11 0 1,0 -36,0z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M66,124a14,9 0 1,0 28,0a14,9 0 1,0 -28,0z" android:fillColor="#FFFFC53D" />
+    <path android:pathData="M71,121a5,3 0 1,0 10,0a5,3 0 1,0 -10,0z" android:fillColor="#FFFFF3C4" />
+    <path android:pathData="M122,142a14,9 0 1,0 28,0a14,9 0 1,0 -28,0z" android:fillColor="#FFFFC53D" />
+    <path android:pathData="M127,139a5,3 0 1,0 10,0a5,3 0 1,0 -10,0z" android:fillColor="#FFFFF3C4" />
+</vector>
