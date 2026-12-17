@@ -28,12 +28,16 @@ object WidgetUpdater {
     private suspend fun update(app: ATableApp) {
         val manager = AppWidgetManager.getInstance(app) ?: return
         val placed = WidgetFormat.entries.associateWith { manager.getAppWidgetIds(ComponentName(app, it.provider)) }
+        // No widget, no alarm: the chain starts again when one is placed.
         if (placed.values.all { it.isEmpty() }) return
 
+        val times = app.settings.switchTimes.first()
+        // Every redraw plans the next one, so the chain keeps itself going.
+        SwitchAlarm.schedule(app, times)
         if (!app.repository.loaded.value) app.repository.load()
         val menu = app.repository.menu.value?.menu
         val now = LocalDateTime.now()
-        val display = currentMeal(menu, now, app.settings.switchTimes.first())
+        val display = currentMeal(menu, now, times)
         val texts = ResourceWidgetTexts(app)
         for ((format, ids) in placed) {
             if (ids.isEmpty()) continue

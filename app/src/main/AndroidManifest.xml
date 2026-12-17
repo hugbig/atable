@@ -4,6 +4,9 @@
 
     <!-- No INTERNET permission, on purpose: everything stays on the phone. -->
 
+    <!-- To redraw the widgets after a restart, without waiting for the app to be opened. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:name=".ATableApp"
         android:allowBackup="false"
@@ -63,6 +66,19 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_small_info" />
+        </receiver>
+
+        <!-- The meal change alarm, and the system events after which the widgets may be out of date. -->
+        <receiver
+            android:name=".widget.SystemEventsReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
         </receiver>
     </application>
 

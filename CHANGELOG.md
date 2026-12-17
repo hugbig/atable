@@ -32,3 +32,6 @@ All notable changes to this project are documented in this file. The format foll
   the recipe's time and servings and an image on the large one. A tap opens the app; without a
   menu it opens the Menus tab. They follow the app's language and refresh when the menu changes
   and when the app is opened.
+- The widgets change meal on time: an inexact alarm (no special permission) redraws them a few
+  seconds after each change, and they are also redrawn after a restart, an app update, and a
+  change of clock, time zone or language.
