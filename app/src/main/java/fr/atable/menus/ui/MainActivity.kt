@@ -12,6 +12,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.initializer
@@ -20,6 +22,7 @@ import fr.atable.menus.ATableApp
 import fr.atable.menus.domain.SwitchTimes
 import fr.atable.menus.ui.importing.ImportViewModel
 import fr.atable.menus.ui.theme.ATableTheme
+import fr.atable.menus.widget.WidgetUpdater
 import kotlinx.coroutines.launch
 
 /** File types offered by the file picker. Claude's menu.json may be announced under any of them. */
@@ -31,6 +34,9 @@ class MainActivity : ComponentActivity() {
     private val importViewModel: ImportViewModel by viewModels {
         viewModelFactory { initializer { ImportViewModel(app.repository) } }
     }
+
+    /** Where a tap on a widget asked to go; consumed by the navigation once the menu is loaded. */
+    private var pendingTarget by mutableStateOf<LaunchTarget?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,6 +57,8 @@ class MainActivity : ComponentActivity() {
                     stored = stored,
                     times = times,
                     importState = importState,
+                    pendingTarget = pendingTarget,
+                    onTargetOpened = { pendingTarget = null },
                     onConfirmImport = importViewModel::confirm,
                     onCancelImport = importViewModel::cancel,
                     onPaste = ::paste,
@@ -61,13 +69,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        // The launcher may have delayed a refresh: opening the app always brings the widgets up to date.
+        WidgetUpdater.updateAll(this)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         handle(intent)
     }
 
-    /** Starts an import when the app is opened from the share sheet or on a file. */
+    /** Starts an import when the app is opened from the share sheet or on a file, or follows a widget. */
     private fun handle(intent: Intent?) {
         when (intent?.action) {
             Intent.ACTION_SEND -> {
@@ -75,6 +89,7 @@ class MainActivity : ComponentActivity() {
                 if (stream != null) importFrom(stream) else importViewModel.receiveText(intent.getStringExtra(Intent.EXTRA_TEXT))
             }
             Intent.ACTION_VIEW -> intent.data?.let(::importFrom)
+            ACTION_OPEN_TARGET -> pendingTarget = decodeTarget(intent.getStringExtra(EXTRA_TARGET))
         }
     }
 
@@ -95,5 +110,10 @@ class MainActivity : ComponentActivity() {
         val item = if (clip != null && clip.itemCount > 0) clip.getItemAt(0) else null
         val uri = item?.uri
         if (item?.text == null && uri != null) importFrom(uri) else importViewModel.receiveText(item?.text?.toString())
+    }
+
+    companion object {
+        const val ACTION_OPEN_TARGET = "fr.atable.menus.action.OPEN_TARGET"
+        const val EXTRA_TARGET = "target"
     }
 }

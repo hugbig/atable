@@ -76,4 +76,14 @@
         <item quantity="many">%d recettes</item>
         <item quantity="other">%d recettes</item>
     </plurals>
+
+    <!-- Widgets -->
+    <string name="widget_large_name">Prochain repas (grand)</string>
+    <string name="widget_small_name">Prochain repas (petit)</string>
+    <string name="widget_large_description">Le prochain repas, sa date et une image.</string>
+    <string name="widget_small_description">Le prochain repas, dans un petit carré.</string>
+    <string name="widget_no_menu">Aucun menu</string>
+    <string name="widget_finished">Menus terminés</string>
+    <string name="widget_import_large">Importe les menus de la semaine</string>
+    <string name="widget_import_small">Importe un menu</string>
 </resources>

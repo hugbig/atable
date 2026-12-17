@@ -28,3 +28,7 @@ All notable changes to this project are documented in this file. The format foll
   ends after Cancel or after another import is ignored, only the menu shown on the review screen
   can be confirmed, a failing source app is reported as an unreadable file, and a copied link is
   read with the same size limit as a shared file.
+- Two home-screen widgets, 4 × 2 and 2 × 2, resizable: the meal of the moment with its date, plus
+  the recipe's time and servings and an image on the large one. A tap opens the app; without a
+  menu it opens the Menus tab. They follow the app's language and refresh when the menu changes
+  and when the app is opened.

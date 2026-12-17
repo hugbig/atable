@@ -74,4 +74,14 @@
         <item quantity="one">%d recipe</item>
         <item quantity="other">%d recipes</item>
     </plurals>
+
+    <!-- Widgets -->
+    <string name="widget_large_name">Next meal (large)</string>
+    <string name="widget_small_name">Next meal (small)</string>
+    <string name="widget_large_description">The next meal, its date and an image.</string>
+    <string name="widget_small_description">The next meal, in a small square.</string>
+    <string name="widget_no_menu">No menu</string>
+    <string name="widget_finished">Menu finished</string>
+    <string name="widget_import_large">Import this week\'s menu</string>
+    <string name="widget_import_small">Import a menu</string>
 </resources>

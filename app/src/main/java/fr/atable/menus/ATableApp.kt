@@ -8,6 +8,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import fr.atable.menus.data.MenuRepository
 import fr.atable.menus.data.MenuStore
 import fr.atable.menus.data.SettingsStore
+import fr.atable.menus.widget.WidgetUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -22,7 +23,9 @@ class ATableApp : Application() {
 
     val settings: SettingsStore by lazy { SettingsStore(settingsDataStore) }
 
-    val repository: MenuRepository by lazy { MenuRepository(MenuStore(filesDir)) }
+    val repository: MenuRepository by lazy {
+        MenuRepository(MenuStore(filesDir), onChanged = { WidgetUpdater.updateAll(this) })
+    }
 
     override fun onCreate() {
         super.onCreate()

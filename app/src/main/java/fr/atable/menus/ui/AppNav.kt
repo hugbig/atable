@@ -8,6 +8,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -35,6 +36,8 @@ fun AppNav(
     stored: StoredMenu?,
     times: SwitchTimes,
     importState: ImportState,
+    pendingTarget: LaunchTarget?,
+    onTargetOpened: () -> Unit,
     onConfirmImport: (ImportState.Review) -> Unit,
     onCancelImport: () -> Unit,
     onPaste: () -> Unit,
@@ -43,6 +46,17 @@ fun AppNav(
 ) {
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
     val importing = importState != ImportState.Idle
+    // Waits for the stored menu: a meal can only be found once it is read.
+    LaunchedEffect(pendingTarget, loaded) {
+        if (pendingTarget != null && loaded) {
+            tab = when (resolveTarget(pendingTarget, stored?.menu)) {
+                LaunchTarget.Menus -> Tab.MENUS
+                // The meal screen comes with the recipes; until then a meal opens Home.
+                LaunchTarget.Home, is LaunchTarget.MealDetail -> Tab.HOME
+            }
+            onTargetOpened()
+        }
+    }
     BackHandler(enabled = importing) { onCancelImport() }
     BackHandler(enabled = !importing && tab != Tab.HOME) { tab = Tab.HOME }
     Scaffold(
